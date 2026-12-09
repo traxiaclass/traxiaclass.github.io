@@ -1,0 +1,76 @@
+/* ============================================================
+   TRAX IA CLASS — CONFIGURACIÓN
+   Edita SOLO este archivo para cambiar contacto, precios, videos y webs.
+   No hace falta tocar el HTML.
+   ============================================================ */
+window.TRAX = {
+  brand: 'Trax IA Class',
+  titular: 'Eliot Brayan Ttito Carrion',
+
+  // Contacto
+  whatsapp: '51938703934',                       // código de país + número, solo dígitos
+  email: 'ttitocarrioneliotbrayan@gmail.com',
+
+  // Guardado de contactos en Google Sheets (ver README, sección "Guardar contactos")
+  leadsEndpoint: '',                             // pega aquí la URL de tu Apps Script
+
+  // Pago internacional (opcional): enlace de PayPal.me u otro. Si lo dejas vacío, el enlace se envía por WhatsApp.
+  paypalUrl: '',
+
+  // Canal de YouTube (opcional, se mostrará en el pie de página)
+  youtubeChannel: '',
+
+  // Pago del programa. Hoy el pago es manual (Yape, Plin, transferencia, PayPal) por WhatsApp.
+  // Cuando abras una plataforma de pago (Hotmart u otra), pega aquí el enlace de compra: el botón
+  // "Reservar mi cupo" pasa solo a "Comprar ahora" en todo el sitio. Vacío = pago manual.
+  checkout: {
+    programa: '',     // Programa de video
+    web: '',          // Curso de páginas web con IA
+    pack: ''          // Pack: video + web
+  },
+
+  // Guía de prompts descargable (enlace público a un PDF en Drive, etc.). Vacío = se envía por correo o WhatsApp.
+  guiaUrl: '',
+
+  // Moneda por defecto en Precios: 'PEN', 'USD' o 'auto' (soles si el navegador está en hora de Perú)
+  moneda: 'auto',
+
+  // Precios (pago único). Cambia aquí y se actualiza en todo el sitio.
+  // PEN / USD = precio para los PRIMEROS ALUMNOS (es el que se muestra mientras la oferta esté activa).
+  // reg = precio regular: se muestra tachado junto al precio de los primeros alumnos y pasa a ser el precio
+  // cuando termina la oferta (ver "lanzamiento" más abajo). Los soles son estimados (~3.45 por dólar).
+  precios: {
+    programa: { PEN: 99,  USD: 29, reg: { PEN: 135, USD: 39 } },   // Programa: Genera videos con IA
+    web:      { PEN: 69,  USD: 20, reg: { PEN: 85,  USD: 25 } },   // Curso: Crea páginas web con IA
+    pack:     { PEN: 135, USD: 39, reg: { PEN: 169, USD: 49 } }    // Pack video + web (ahorro frente a comprarlos por separado)
+  },
+
+  // Oferta de primeros alumnos. activa: false => se muestran solo los precios regulares (reg).
+  // Si pones una fecha límite (AAAA-MM-DD) aparece "hasta ..."; cuando pasa, el sitio vuelve solo al precio regular.
+  // cupos: pon un número SOLO si de verdad limitas el primer grupo (ej. '20'). Vacío = no se muestra.
+  lanzamiento: {
+    activa: true,
+    hasta: '',                                   // ej. '2027-01-31'
+    cupos: ''                                    // ej. '20'
+  },
+
+  // Videos de YouTube: pega el enlace completo o solo el ID (11 caracteres).
+  // Para una lista de reproducción pega el enlace de la lista. Vacío = se muestra "Próximamente".
+  // IMPORTANTE: este archivo es público. NO pegues aquí enlaces de los videos del programa de pago;
+  // esos se entregan por WhatsApp o correo a cada alumno (lista "no listada" de YouTube al inicio).
+  videos: {
+    masterclass: '',      // Masterclass gratuita (45–60 min)
+    minicurso: '',        // Lista de reproducción PÚBLICA del minicurso (gratis)
+    hiperrealista: '',    // Resultados: historia hiperrealista
+    storytelling: '',     // Resultados: storytelling
+    anime: '',            // Resultados: anime 2D
+    otro: ''              // Resultados: otro estilo
+  },
+
+  // Páginas web de ejemplo (sección Resultados). Pon la URL cuando estén publicadas.
+  webs: [
+    { titulo: 'Web de ejemplo 1', tipo: 'Página de presencia', url: '' },
+    { titulo: 'Web de ejemplo 2', tipo: 'Catálogo',           url: '' },
+    { titulo: 'Web de ejemplo 3', tipo: 'Tienda simple',      url: '' }
+  ]
+};
