@@ -12,7 +12,7 @@ window.TRAX = {
   email: 'ttitocarrioneliotbrayan@gmail.com',
 
   // Guardado de contactos en Google Sheets (ver README, sección "Guardar contactos")
-  leadsEndpoint: '',                             // pega aquí la URL de tu Apps Script
+  leadsEndpoint: 'https://script.google.com/macros/s/AKfycbw85rgn1JoI24pCBYTg8Swo5gzuHf_PD3KVIVUMXcEciHlyI0aYew4Ri34QSwG7hJfZ/exec',// pega aquí la URL de tu Apps Script
 
   // Pago internacional (opcional): enlace de PayPal.me u otro. Si lo dejas vacío, el enlace se envía por WhatsApp.
   paypalUrl: '',
