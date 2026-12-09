@@ -69,9 +69,9 @@ window.TRAX = {
 
   // Páginas web de ejemplo (sección Resultados). Pon la URL cuando estén publicadas.
   webs: [
-    { titulo: 'SmartFit Mode', tipo: 'Página de presencia', url: 'https://61239578-cell.github.io/qtrabajo-20-11-2026-propuesta-de-valor-pivoteado/' },
-    { titulo: 'Empresa 4 Gatos-Cusco', tipo: 'Catálogo',           url: 'https://61239578-cell.github.io/Empresa_4_gatos/' },
-    { titulo: 'Empresa NiadiShoes', tipo: 'Tienda comercial',      url: 'https://61239578-cell.github.io/catalago_2/' },
-    { titulo: 'Tienda virtual Zumo', tipo: 'Tienda comercial',      url: 'https://61239578-cell.github.io/Zumo/' }
+    { titulo: 'SmartFit Mode', tipo: 'Página de presencia', img: 'assets/web-smartfit.jpg', url: 'https://61239578-cell.github.io/qtrabajo-20-11-2026-propuesta-de-valor-pivoteado/' },
+    { titulo: 'Empresa 4 Gatos-Cusco', tipo: 'Catálogo', img: 'assets/web-gatos-cusco.jpg', url: 'https://61239578-cell.github.io/Empresa_4_gatos/' },
+    { titulo: 'Empresa NiadiShoes', tipo: 'Tienda comercial', img: 'assets/web-niadishoes.jpg', url: 'https://61239578-cell.github.io/catalago_2/' },
+    { titulo: 'Tienda virtual Zumo', tipo: 'Tienda comercial', img: 'assets/web-zumo.jpg', url: 'https://61239578-cell.github.io/Zumo/' }
   ]
 };
