@@ -98,8 +98,9 @@
   $$('[data-webs]').forEach(box => (T.webs || []).forEach(w => {
     const el = document.createElement(w.url ? 'a' : 'div'); el.className = 'webtile';
     if (w.url) { el.href = w.url; el.target = '_blank'; el.rel = 'noopener'; }
-    el.innerHTML = `<div class="bar"><i></i><i></i><i></i></div><span class="badge">${w.tipo || 'Web'}</span><h3></h3><p class="muted small"></p>`;
+    el.innerHTML = `<div class="bar"><i></i><i></i><i></i></div>${w.img ? '<img class="shot" alt="" loading="lazy">' : ''}<span class="badge">${w.tipo || 'Web'}</span><h3></h3><p class="muted small"></p>`;
     $('h3', el).textContent = w.titulo; $('p', el).textContent = w.url ? 'Ver sitio publicado →' : 'Se publica pronto.';
+    if (w.img) { const im = $('img', el); im.src = BASE + w.img; im.alt = 'Vista de ' + w.titulo; }
     box.append(el);
   }));
 
