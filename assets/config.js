@@ -18,7 +18,7 @@ window.TRAX = {
   paypalUrl: '',
 
   // Canal de YouTube (opcional, se mostrará en el pie de página)
-  youtubeChannel: '',
+  youtubeChannel: 'https://www.youtube.com/@TraxIAclass',
 
   // Pago del programa. Hoy el pago es manual (Yape, Plin, transferencia, PayPal) por WhatsApp.
   // Cuando abras una plataforma de pago (Hotmart u otra), pega aquí el enlace de compra: el botón
