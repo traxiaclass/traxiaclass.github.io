@@ -62,15 +62,16 @@ window.TRAX = {
     masterclass: '',      // Masterclass gratuita (45–60 min)
     minicurso: '',        // Lista de reproducción PÚBLICA del minicurso (gratis)
     hiperrealista: '',    // Resultados: historia hiperrealista
-    storytelling: '',     // Resultados: storytelling
-    anime: '',            // Resultados: anime 2D
-    otro: ''              // Resultados: otro estilo
+    storytelling: 'https://youtu.be/LA0decE5z1s',     // Resultados: storytelling
+    anime: 'https://www.youtube.com/watch?v=KD8500yL7Go&t=248s',            // Resultados: anime 2D
+    otro: 'https://www.youtube.com/watch?v=sSZS1EICj-I&t=15s'              // Resultados: otro estilo
   },
 
   // Páginas web de ejemplo (sección Resultados). Pon la URL cuando estén publicadas.
   webs: [
-    { titulo: 'Web de ejemplo 1', tipo: 'Página de presencia', url: '' },
-    { titulo: 'Web de ejemplo 2', tipo: 'Catálogo',           url: '' },
-    { titulo: 'Web de ejemplo 3', tipo: 'Tienda simple',      url: '' }
+    { titulo: 'SmartFit Mode', tipo: 'Página de presencia', url: 'https://61239578-cell.github.io/qtrabajo-20-11-2026-propuesta-de-valor-pivoteado/' },
+    { titulo: 'Empresa 4 Gatos-Cusco', tipo: 'Catálogo',           url: 'https://61239578-cell.github.io/Empresa_4_gatos/' },
+    { titulo: 'Empresa NiadiShoes', tipo: 'Tienda comercial',      url: 'https://61239578-cell.github.io/catalago_2/' },
+    { titulo: 'Tienda virtual Zumo', tipo: 'Tienda comercial',      url: 'https://61239578-cell.github.io/Zumo/' }
   ]
 };
