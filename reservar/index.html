@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserva tu cupo · Trax IA Class</title>
+<meta name="description" content="Clases de IA en vivo y en grupo. Reserva tu cupo sin pagar nada todavía.">
+<style>
+:root{--bg:#07061f;--card:#12112e;--line:#2a2950;--txt:#f2f2fa;--mut:#a9a8c8;--acc:#7c5cff;--ok:#2ecc8f}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+.wrap{max-width:560px;margin:auto;padding:24px 16px 60px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 10px}
+h2{font-size:20px;margin:0 0 12px}
+p{margin:0 0 12px;color:var(--mut)}
+.brand{font-weight:700;color:var(--txt)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+ul{margin:0;padding-left:20px;color:var(--mut)} li{margin-bottom:6px}
+.price{font-size:34px;font-weight:800;color:var(--txt)} .price small{font-size:14px;color:var(--mut);font-weight:400}
+label{display:block;font-size:14px;margin:14px 0 6px}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0b0a26;color:var(--txt);font-size:16px}
+input:focus,select:focus{outline:2px solid var(--acc)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--mut)}
+.chk input{width:20px;height:20px;margin-top:2px}
+button,.btn{display:block;width:100%;text-align:center;padding:15px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;margin-top:18px}
+button[disabled]{opacity:.6;cursor:wait}
+.btn.wa{background:#25d366;color:#04210f}
+.btn.alt{background:#1d1c40;border:1px solid var(--line)}
+.err{color:#ff8a8a;font-size:14px;margin-top:12px;min-height:18px}
+.hp{position:absolute;left:-9999px;opacity:0}
+.pay{border-top:1px solid var(--line);padding:12px 0}
+.pay:first-of-type{border-top:0}
+.pay b{display:block}
+.code{font-size:26px;font-weight:800;letter-spacing:1px;color:var(--ok)}
+.note{font-size:13px;color:var(--mut)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Trax IA Class</div>
+  <h1>Aprende IA en vivo, en grupo y con práctica real</h1>
+  <p>Reserva tu cupo ahora. <b style="color:var(--txt)">No pagas nada hasta que te confirmemos.</b></p>
+
+  <div class="card">
+    <div class="price"><span id="precio">S/ 149</span> <small id="precioUsd"></small></div>
+    <ul style="margin-top:12px">
+      <li>Clases en vivo por videollamada, no grabadas</li>
+      <li>Grupos pequeños de hasta 5 personas</li>
+      <li>Práctica guiada con herramientas de IA</li>
+      <li>Soporte por WhatsApp durante el curso</li>
+    </ul>
+    <p class="note" style="margin-top:12px">El grupo inicia al completarse 5 personas. Si no se completa, te devolvemos tu dinero o pasas al siguiente grupo.</p>
+  </div>
+
+  <div class="card" id="formCard">
+    <h2>Reserva tu cupo</h2>
+    <form id="f" novalidate>
+      <label for="nombre">Tu nombre</label>
+      <input id="nombre" name="nombre" autocomplete="name" maxlength="80" required>
+
+      <label for="contacto">Correo o WhatsApp</label>
+      <input id="contacto" name="contacto" autocomplete="email" maxlength="120" placeholder="tucorreo@gmail.com o 987654321" required>
+
+      <label for="interes">Qué quieres aprender</label>
+      <select id="interes" name="interes">
+        <option>Curso de IA en vivo (grupo)</option>
+        <option>IA para mi negocio</option>
+        <option>Crear contenido con IA</option>
+      </select>
+
+      <label for="horario">Horario preferido</label>
+      <select id="horario" name="horario">
+        <option>Sábado 10:00</option>
+        <option>Sábado 16:00</option>
+        <option>Domingo 10:00</option>
+        <option>Entre semana 19:30</option>
+      </select>
+
+      <label for="metodo">Cómo prefieres pagar</label>
+      <select id="metodo" name="metodo_elegido"></select>
+
+      <label for="como">¿Cómo nos conociste?</label>
+      <select id="como" name="como_nos_conocio">
+        <option value="">Elige una opción</option>
+        <option>YouTube</option><option>TikTok</option><option>Instagram</option>
+        <option>Facebook</option><option>WhatsApp</option><option>Un amigo</option><option>Otro</option>
+      </select>
+
+      <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <label class="chk"><input type="checkbox" id="acepta"> <span>Acepto que me contacten por correo o WhatsApp para coordinar mi reserva.</span></label>
+
+      <div class="err" id="err" role="alert"></div>
+      <button type="submit" id="btn">Reservar mi cupo</button>
+    </form>
+  </div>
+
+  <div class="card hide" id="okCard">
+    <h2>¡Cupo reservado!</h2>
+    <p>Tu código de reserva:</p>
+    <div class="code" id="codigo"></div>
+    <p class="note" id="correoNota"></p>
+    <h2 style="margin-top:18px">Para asegurarlo, paga por el medio que prefieras</h2>
+    <div id="pagos"></div>
+    <p class="note">Después de pagar, envíanos la captura por WhatsApp con tu código. Cuando verifiquemos el pago, te llega la confirmación.</p>
+    <a class="btn wa" id="wa" target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a>
+  </div>
+</div>
+
+<script src="/assets/config.js"></script>
+<script>
+(function () {
+  var T = window.TRAX || {};
+  var PEN = T.precioPen || 149, USD = T.precioUsd || 40;
+  var WA = T.whatsapp || '';
+  var t0 = Date.now(), ss = null;
+  try { ss = window.sessionStorage; } catch (e) {}
+  function g(k) { try { return ss ? ss.getItem(k) || '' : ''; } catch (e) { return ''; } }
+  function p(k, v) { try { if (ss) ss.setItem(k, v); } catch (e) {} }
+
+  // Seguimiento de origen
+  try {
+    var q = new URLSearchParams(location.search);
+    [['utm_source','origen'],['utm_medium','medio'],['utm_campaign','campana']].forEach(function (a) { if (q.get(a[0])) p(a[1], q.get(a[0])); });
+    if (!g('ref') && document.referrer) { try { if (new URL(document.referrer).host !== location.host) p('ref', document.referrer); } catch (e) {} }
+    if (!g('entrada')) p('entrada', location.pathname);
+    p('pv', String((parseInt(g('pv'), 10) || 0) + 1));
+  } catch (e) {}
+
+  var $ = function (id) { return document.getElementById(id); };
+  $('precio').textContent = 'S/ ' + PEN;
+  $('precioUsd').textContent = '· US$ ' + USD + ' internacional';
+
+  // Medios de pago disponibles según config.js
+  var medios = [];
+  if (T.yape) medios.push({ n: 'Yape', t: function () { return ['Yape al número ' + T.yape, 'Monto: S/ ' + PEN, null]; } });
+  if (T.tarjetaUrl) medios.push({ n: 'Tarjeta Visa/Mastercard', t: function () { return ['Paga con tarjeta (Interbank, BCP y otras)', 'Monto: S/ ' + PEN, T.tarjetaUrl]; } });
+  if (T.paypalUrl) medios.push({ n: 'PayPal', t: function () { return ['PayPal (pago internacional)', 'Monto: US$ ' + USD, T.paypalUrl]; } });
+  if (T.cuenta) medios.push({ n: 'Transferencia bancaria', t: function () { return ['Transferencia: ' + T.cuenta, 'Monto: S/ ' + PEN, null]; } });
+  if (!medios.length) medios.push({ n: 'Coordinar por WhatsApp', t: function () { return ['Te enviamos los datos de pago por WhatsApp', '', null]; } });
+  medios.forEach(function (m) { var o = document.createElement('option'); o.textContent = m.n; $('metodo').appendChild(o); });
+
+  var f = $('f'), btn = $('btn'), err = $('err');
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    err.textContent = '';
+    var nombre = $('nombre').value.trim(), contacto = $('contacto').value.trim();
+    if (nombre.length < 2) { err.textContent = 'Escribe tu nombre.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(contacto) && contacto.replace(/\D/g, '').length < 9) { err.textContent = 'Escribe un correo válido o tu número de WhatsApp.'; return; }
+    if (!$('acepta').checked) { err.textContent = 'Marca la casilla para continuar.'; return; }
+    if (!T.leadsEndpoint) { err.textContent = 'El formulario no está conectado todavía.'; return; }
+
+    var ref = g('ref'), host = '';
+    try { host = ref ? new URL(ref).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+    var d = {
+      nombre: nombre, contacto: contacto, formulario: 'reserva-cupo',
+      interes: $('interes').value, horario: $('horario').value, metodo_elegido: $('metodo').value,
+      como_nos_conocio: $('como').value, acepta: true, web: f.elements.web.value,
+      origen: g('origen') || host || 'directo', medio: g('medio'), campana: g('campana'),
+      referente: ref, pagina_entrada: g('entrada'), pagina: location.pathname,
+      dispositivo: window.innerWidth < 768 ? 'móvil' : 'escritorio', idioma: navigator.language || '',
+      segundos: Math.round((Date.now() - t0) / 1000), paginas_vistas: parseInt(g('pv'), 10) || 1, version: '3'
+    };
+    try { d.zona = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', T.leadsEndpoint);
+    xhr.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
+    xhr.timeout = 25000;
+    function fallo(m) { btn.disabled = false; btn.textContent = 'Reservar mi cupo'; err.textContent = m || 'No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.'; }
+    xhr.onload = function () {
+      var j = null; try { j = JSON.parse(xhr.responseText); } catch (e) {}
+      if (!j || !j.ok) { fallo(j && j.error === 'contacto' ? 'Revisa tu correo o número.' : null); return; }
+      exito(j.id || '', d, contacto);
+    };
+    xhr.onerror = function () { fallo(); };
+    xhr.ontimeout = function () { fallo(); };
+    xhr.send(JSON.stringify(d));
+  });
+
+  function exito(id, d, contacto) {
+    $('formCard').classList.add('hide');
+    $('okCard').classList.remove('hide');
+    $('codigo').textContent = id || 'Recibido';
+    $('correoNota').textContent = contacto.indexOf('@') > -1 ? 'También te enviamos estos datos a ' + contacto + ' (revisa no deseados).' : 'Guarda tu código.';
+    var cont = $('pagos'); cont.innerHTML = '';
+    var m = medios.filter(function (x) { return x.n === d.metodo_elegido; })[0] || medios[0];
+    medios.slice().sort(function (a, b) { return (b === m) - (a === m); }).forEach(function (x) {
+      var r = x.t(), div = document.createElement('div'); div.className = 'pay';
+      var b = document.createElement('b'); b.textContent = r[0]; div.appendChild(b);
+      if (r[1]) { var s = document.createElement('span'); s.className = 'note'; s.textContent = r[1]; div.appendChild(s); }
+      if (r[2]) { var a = document.createElement('a'); a.className = 'btn alt'; a.href = r[2]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Ir a pagar'; div.appendChild(a); }
+      cont.appendChild(div);
+    });
+    var msg = 'Hola, soy ' + d.nombre + '. ' + (id ? 'Mi código es ' + id + '. ' : '') + 'Quiero asegurar mi cupo (' + d.interes + '). Te envío mi comprobante de pago.';
+    $('wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    window.scrollTo(0, 0);
+  }
+})();
+</script>
+</body>
+</html>
