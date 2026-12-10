@@ -17,7 +17,9 @@
   }
 
   // Enlaces de contacto desde la configuración
-  $$('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa || `Hola, quiero información sobre ${T.brand}`); a.target = '_blank'; a.rel = 'noopener'; });
+  $$('[data-wa]').forEach(a => {
+  if (/reserv/i.test(a.textContent)) { a.href = (BASE || '/') + 'reservar/'; a.removeAttribute('target'); return; }
+  a.href = wa(a.dataset.wa || `Hola, quiero información sobre ${T.brand}`); a.target = '_blank'; a.rel = 'noopener';});
   $$('[data-mail]').forEach(a => { a.href = `mailto:${T.email}`; if (!a.textContent.trim()) a.textContent = T.email; });
   $$('[data-email-text]').forEach(el => el.textContent = T.email);
   $$('[data-yt-channel]').forEach(a => { if (T.youtubeChannel) { a.href = T.youtubeChannel; a.target = '_blank'; a.rel = 'noopener'; } else a.remove(); });
