@@ -9,6 +9,11 @@ window.TRAX = {
 
   // Contacto
   whatsapp: '51938703934',                       // código de país + número, solo dígitos
+  precioPen: 149,
+  precioUsd: 40,
+  yape: '938703934',
+  tarjetaUrl: '',
+  cuenta: '',
   email: 'ttitocarrioneliotbrayan@gmail.com',
 
   // Guardado de contactos en Google Sheets (ver README, sección "Guardar contactos")
