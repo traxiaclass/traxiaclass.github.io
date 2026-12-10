@@ -39,7 +39,7 @@
   if (cur !== 'PEN' && cur !== 'USD') { let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {} cur = tz === 'America/Lima' ? 'PEN' : 'USD'; }
   // Oferta de primeros alumnos: mientras esté activa se muestra el precio de oferta (con el regular tachado)
   const L = T.lanzamiento || {}, until = L.hasta ? new Date(L.hasta + 'T23:59:59') : null;
-  const live = L.activa !== false && (!until || until > new Date());
+  let live = L.activa !== false && (!until || until > new Date());
   const price = (k, c) => { const p = (T.precios || {})[k]; if (!p) return null; return live ? p[c] : (p.reg ? p.reg[c] : p[c]); };
   const was = (k, c) => { const p = (T.precios || {})[k]; return live && p && p.reg && p.reg[c] > p[c] ? p.reg[c] : null; };
   const applyCur = () => {
@@ -59,6 +59,12 @@
   };
   $$('.seg button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.cur; store.set('trax-cur', cur); applyCur(); }));
   applyCur();
+  // Precios en vivo desde la hoja "Precios" (si falla, quedan los de config.js)
+  if (T.leadsEndpoint) {
+    fetch(T.leadsEndpoint + '?accion=precios').then(r => r.json()).then(j => {
+      if (j && j.ok && j.precios) { T.precios = j.precios; live = true; applyCur(); }
+    }).catch(() => {});
+  }
   // Compra: pago manual por WhatsApp; si hay enlace en config.checkout, el botón pasa a pago automático (por producto)
   $$('[data-checkout]').forEach(a => {
     const url = (T.checkout || {})[a.dataset.checkout], box = a.closest('[data-buybox]') || a.parentElement;
