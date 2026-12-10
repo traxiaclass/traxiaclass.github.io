@@ -78,7 +78,7 @@ def build():
                  [('Página de presencia', 'US$ 40 – 80', 'Una página, WhatsApp, redes y formulario a Google Sheets.'), ('Catálogo', 'US$ 120 – 250', 'Hasta unos 20 productos, WhatsApp y Sheets.'),
                   ('Tienda simple', 'US$ 200 – 400', 'Catálogo con pedidos y seguimiento básico.')],
                  '<div class="grid-3" data-webs></div>', 'web', 'Cotizar mi página web',
-                 '<div class="band"><div><h2>¿Quieres aprender a crear páginas con IA?</h2><p>El curso de la Academia te enseña a planificar, construir y publicar una página real, paso a paso. Y el minicurso gratuito ya cubre dominios, agente y formularios.</p></div><a class="btn" href="/academia/web-ia/">Ver el curso</a></div>')
+                 '<div class="band"><div><h2>¿Quieres aprender a crear páginas con IA?</h2><p>El curso de la Academia te enseña a planificar, construir y publicar una página real, paso a paso. Y el minicurso gratuito ya cubre el agente y los formularios.</p></div><a class="btn" href="/academia/web-ia/">Ver el curso</a></div>')
     service_page('agentes', 'Agentes y automatización', 'Agentes de IA que responden dudas en tu web o WhatsApp y formularios cuyos datos llegan solos a Google Sheets o Excel.',
                  'Servicio · Automatización', 'Que tus herramientas trabajen conectadas.',
                  'Reduce tareas repetitivas con un agente que responde dudas y datos que llegan solos a una hoja.',

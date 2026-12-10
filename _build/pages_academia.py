@@ -107,9 +107,9 @@ def siguiente():
                      '<div class="actions"><a class="btn" data-guia href="#">Descargar la guía de prompts</a></div>'
                      '<p class="small muted" data-guia-none>La guía te llegará a tu correo o por WhatsApp. Si no la recibes, escríbenos y te la enviamos.</p>')
     paso1 = section('<div class="split top"><div>' + head('Paso 1 · Esta semana', 'Practica con el minicurso.',
-                    'Seis clases cortas, cada una con un ejercicio y un descargable. Es gratuito y te deja listo para cualquiera de las dos especialidades.')
+                    'Cinco clases cortas, cada una con un ejercicio y un descargable. Es gratuito y te deja listo para cualquiera de las dos especialidades.')
                     + '<div class="actions"><a class="btn" href="/academia/minicurso/">Ir al minicurso</a></div></div>'
-                    '<div class="card">' + ticks(['Herramientas gratuitas y prompts que funcionan', 'Presentaciones, dominios y un agente en tu web', 'Un formulario conectado a una hoja de cálculo']) + '</div></div>')
+                    '<div class="card">' + ticks(['Herramientas gratuitas y prompts que funcionan', 'Presentaciones con IA y un agente en tu web', 'Un formulario conectado a una hoja de cálculo']) + '</div></div>')
     paso2 = section(head('Paso 2 · Pasa de aprender a crear', 'Convierte lo que viste en un proyecto terminado.',
                          'La masterclass te mostró lo que se puede hacer. Estos programas te enseñan a hacerlo paso a paso, con plantillas, un entregable por módulo y consultas por WhatsApp.')
                     + '<div class="grid-2">' + course_card(COURSES['video']) + course_card(COURSES['web']) + '</div>'
@@ -131,24 +131,23 @@ def minicurso():
     clases = [('1. IAs gratuitas', 'Qué existe para texto, imagen, video y voz, y cómo elegir.', 'Comparar dos asistentes con la misma tarea', 'Lista de herramientas'),
               ('2. Prompts para cada cosa', 'Estructura de un buen prompt y variantes para texto, imagen, video y guion.', 'Escribir tres prompts propios', 'Banco de plantillas de prompts'),
               ('3. Presentaciones', 'De la idea a una presentación con IA.', 'Presentación de 6 diapositivas sobre tu negocio', 'Plantilla de presentación'),
-              ('4. Dominios', 'Qué es un dominio, cómo elegir uno y conectarlo a una página.', 'Elegir un nombre y comprobar su disponibilidad', 'Guía de elección de dominio'),
-              ('5. Agente de IA en tu web', 'Qué es, qué puede responder y cómo se añade.', 'Un agente con cinco preguntas frecuentes', 'Plantilla de preguntas y respuestas'),
-              ('6. Web con Excel', 'Enviar los datos de un formulario a una hoja de cálculo.', 'Un registro que llega a una hoja', 'Plantilla de hoja')]
+              ('4. Agente de IA en tu web', 'Qué es, qué puede responder y cómo se añade.', 'Un agente con cinco preguntas frecuentes', 'Plantilla de preguntas y respuestas'),
+              ('5. Web con Excel', 'Enviar los datos de un formulario a una hoja de cálculo.', 'Un registro que llega a una hoja', 'Plantilla de hoja')]
     tabla = '<div class="table-wrap"><table><thead><tr><th>Clase</th><th>Qué aprendes</th><th>Ejercicio</th><th>Descargable</th></tr></thead><tbody>' + ''.join(
         '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % c for c in clases) + '</tbody></table></div>'
     hero = ('<section class="page-hero"><div class="container hero2"><div>' + ac_crumbs(('', 'Minicurso')) + '<span class="badge free">Gratis</span>'
-            '<h1 style="margin:14px 0 16px">Minicurso: herramientas y prompts de IA</h1><p class="lead">Seis clases cortas para aplicar IA desde hoy: herramientas gratuitas, prompts que funcionan, presentaciones y una web conectada a una hoja de cálculo.</p>'
-            + chips(['6 clases de 5–10 min', 'Principiante', 'Con ejercicios y plantillas'])
+            '<h1 style="margin:14px 0 16px">Minicurso: herramientas y prompts de IA</h1><p class="lead">Cinco clases cortas para aplicar IA desde hoy: herramientas gratuitas, prompts que funcionan, presentaciones y una web conectada a una hoja de cálculo.</p>'
+            + chips(['5 clases de 5–10 min', 'Principiante', 'Con ejercicios y plantillas'])
             + '<div class="actions"><a class="btn" href="#clases">Ver las clases</a><a class="btn ghost" data-wa="Hola, quiero acceso al minicurso gratuito de IA" href="/contacto/">Pedir acceso</a>' + save_btn('minicurso') + '</div>'
             + tabs([('clases', 'Clases'), ('siguiente', 'Después del minicurso')])
             + '</div><div class="hero-media">' + video('minicurso', 'Minicurso de IA', 'Minicurso disponible muy pronto', 'Pide acceso y te avisamos') + cta_after_video('¿Listo para el siguiente nivel?', 'Con el minicurso ya practicas. Los programas te llevan a un proyecto terminado.') + '</div></div></section>')
-    cuerpo = section(head('Contenido', 'Seis clases, cada una con un ejercicio y un descargable.') + tabla
+    cuerpo = section(head('Contenido', 'Cinco clases, cada una con un ejercicio y un descargable.') + tabla
                      + '<div class="note" style="margin-top:20px"><strong>Cierre opcional:</strong> una página simple con un formulario conectado a una hoja de cálculo, para poner todo en práctica.</div>', 'clases')
     sig = section(head('Después del minicurso', 'Ya practicaste. Ahora crea un proyecto completo.', 'Estos programas llevan lo que viste a un resultado terminado: un video de 1 minuto o una página web publicada. Lo gratuito se queda aquí para que lo repitas.')
                   + '<div class="grid-2">' + course_card(COURSES['video']) + course_card(COURSES['web']) + '</div>'
                   '<div class="actions"><a class="btn gold" href="/academia/video-ia/#precio">Reservar programa de video</a><a class="btn" href="/academia/web-ia/#precio">Reservar curso de web</a><a class="btn ghost" href="/academia/precios/#pack">Pack de los dos con ahorro</a></div>', 'siguiente', alt=True)
     write('academia/minicurso/index.html', 'Minicurso gratuito de herramientas y prompts de IA',
-          'Seis clases cortas y gratuitas: IAs gratuitas, prompts, presentaciones, dominios, agente de IA en tu web y formularios conectados a Excel.', hero + cuerpo + instructor_block() + sig, 'academia')
+          'Cinco clases cortas y gratuitas: IAs gratuitas, prompts, presentaciones, agente de IA en tu web y formularios conectados a Excel.', hero + cuerpo + instructor_block() + sig, 'academia')
 
 
 # ============================================================ PROGRAMA DE VIDEO (landing de venta, producto estrella)
@@ -286,7 +285,7 @@ def curso_web():
         ('¿El precio es mensual?', 'No. Es un pago único por el curso. No hay suscripción ni cargos recurrentes.'),
         ('¿Hasta cuándo dura el precio de los primeros alumnos?', 'Es el precio del primer grupo de alumnos. Después pasa al precio regular, que ves tachado junto al monto.'),
         ('¿Necesito saber programar?', 'No. El curso está pensado para construir con ayuda de IA, sin partir de conocimientos de programación.'),
-        ('¿Puedo probar antes?', 'Sí. El minicurso gratuito ya incluye tres temas de este curso: dominios, un agente en tu web y formularios conectados a una hoja.'),
+        ('¿Puedo probar antes?', 'Sí. El minicurso gratuito ya incluye dos temas de este curso: un agente en tu web y formularios conectados a una hoja.'),
         ('¿Cómo recibo el acceso?', 'Después de confirmar tu pago recibes el acceso privado por WhatsApp o correo.'),
         ('¿Y si tengo dudas durante el curso?', 'Puedes escribirnos por WhatsApp.'),
         ('¿Hay devolución?', 'Al ser contenido digital con acceso inmediato, las condiciones de devolución se acuerdan por escrito antes del pago. Consúltalas por WhatsApp.'),
@@ -302,7 +301,7 @@ def curso_web():
 # ============================================================ PRECIOS Y PAGOS (solo Academia)
 def precios():
     gratis = ('<div class="plan"><span class="badge free">Gratis</span><h3>Para empezar</h3><div class="price"><span class="amt" data-zero>S/ 0</span></div>'
-              + ticks(['Masterclass: IA desde cero', 'Minicurso de 6 clases con ejercicios', 'Guía de prompts y lista de herramientas', 'Sin tarjeta ni compromiso'])
+              + ticks(['Masterclass: IA desde cero', 'Minicurso de 5 clases con ejercicios', 'Guía de prompts y lista de herramientas', 'Sin tarjeta ni compromiso'])
               + '<a class="btn ghost block push" href="/academia/masterclass/">Empezar gratis</a></div>')
     prog = ('<div class="plan featured"><span class="badge paid">Programa estrella</span><h3>Genera videos con IA</h3><div class="price"><span class="amt" data-price="programa">S/ 99</span><span class="per">pago único · primeros alumnos</span></div>'
             + ticks(['8 módulos paso a paso', 'Notebook y guía de uso', 'Plantillas y checklist de calidad', 'Extras: Flow y videos de producto en lote', 'Acceso privado y consultas por WhatsApp'])
@@ -312,7 +311,7 @@ def precios():
            + '<a class="btn gold block push" href="/academia/web-ia/#precio">Ver el curso</a></div>')
     comp = ('<div class="table-wrap"><table><thead><tr><th>Incluye</th><th>Gratis</th><th>Programa de video</th><th>Curso de web</th></tr></thead><tbody>' + ''.join(
         '<tr><td>%s</td><td class="%s">%s</td><td class="%s">%s</td><td class="%s">%s</td></tr>' % (a, 'y' if b != '—' else 'n', b, 'y' if c != '—' else 'n', c, 'y' if d != '—' else 'n', d) for a, b, c, d in [
-            ('Masterclass: IA desde cero', 'Incluido', 'Incluido', 'Incluido'), ('Minicurso de 6 clases', 'Incluido', 'Incluido', 'Incluido'), ('Guía de prompts', 'Incluido', 'Incluido', 'Incluido'),
+            ('Masterclass: IA desde cero', 'Incluido', 'Incluido', 'Incluido'), ('Minicurso de 5 clases', 'Incluido', 'Incluido', 'Incluido'), ('Guía de prompts', 'Incluido', 'Incluido', 'Incluido'),
             ('8 módulos de producción de video', '—', 'Incluido', '—'), ('Notebook de trabajo y guía', '—', 'Incluido', '—'), ('Plantillas de guion, personajes y prompts', '—', 'Incluido', '—'),
             ('Extras: Flow y videos de producto en lote', '—', 'Incluido', '—'),
             ('8 módulos de páginas web con IA', '—', '—', 'Incluido'), ('Plantillas de textos, estructura y propuesta', '—', '—', 'Incluido'), ('Cómo ofrecer páginas a marcas nuevas', '—', '—', 'Incluido'),
@@ -355,7 +354,7 @@ def alumnos():
             + section(head('Tu ruta', 'Marca tu avance.', 'Una lista simple para saber en qué paso vas. Se guarda en este navegador.')
                       + '<div data-ruta><div class="progress-track"><i data-ruta-bar></i></div><p class="muted small" data-ruta-text></p><div class="ruta">'
                       + ''.join('<label><input type="checkbox" value="%s"><span>%s</span><a class="link" href="%s">Ir →</a></label>' % x for x in [
-                          ('mc', 'Ver la masterclass', '/academia/masterclass/'), ('guia', 'Descargar la guía de prompts', '/academia/masterclass/#guia'), ('mini', 'Hacer el minicurso (6 clases)', '/academia/minicurso/'),
+                          ('mc', 'Ver la masterclass', '/academia/masterclass/'), ('guia', 'Descargar la guía de prompts', '/academia/masterclass/#guia'), ('mini', 'Hacer el minicurso (5 clases)', '/academia/minicurso/'),
                           ('esp', 'Elegir una especialidad', '/academia/precios/'), ('proy', 'Terminar tu primer proyecto', '/academia/')]) + '</div></div>', 'ruta', alt=True)
             + section(head('Tus cursos', 'Elige el curso al que quieres entrar.') + cards)
             + section(head('Programas de pago', 'Así recibes tu acceso.') + pasos + ayuda))

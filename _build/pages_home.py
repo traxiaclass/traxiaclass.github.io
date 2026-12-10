@@ -2,10 +2,14 @@ from lib import *
 
 
 def home():
-    stage = ('<div class="stage" aria-hidden="true"><div class="player"><div class="player-bar"><i></i><i></i><i></i><span>Clase 4 · Lanzar el motor</span></div>'
-             '<div class="screen"><span class="rec">Generando</span><span class="cap">Unidad 13 · 5 s</span></div>'
-             '<div class="units"><span class="u" style="--i:0"></span><span class="u" style="--i:1"></span><span class="u" style="--i:2"></span><span class="u" style="--i:3"></span><span class="u" style="--i:4"></span><span class="u" style="--i:5"></span><span class="u" style="--i:6"></span><span class="u" style="--i:7"></span><span class="u" style="--i:8"></span><span class="u" style="--i:9"></span><span class="u" style="--i:10"></span><span class="u" style="--i:11"></span><span class="u" style="--i:12"></span><span class="u wait" style="--i:13"></span><span class="u wait" style="--i:14"></span><span class="u wait" style="--i:15"></span></div>'
-             '<div class="player-foot"><span>Tu video</span><div class="bar"><b></b></div><span>1 min</span></div></div>'
+    stage = ('<div class="stage"><div class="player reel" data-reel><div class="player-bar"><i></i><i></i><i></i><span>Trabajos hechos con IA</span></div>'
+             '<div class="screen reel-screen"><div class="reel-media" data-reel-media></div><span class="rec">Hecho con IA</span>'
+             '<div class="reel-cap"><b data-reel-title>Mis videos</b><span data-reel-type></span></div>'
+             '<button type="button" class="reel-play" data-reel-play aria-label="Reproducir video" hidden>▶</button>'
+             '<a class="reel-open" data-reel-open href="#" target="_blank" rel="noopener" hidden>Ver completo ↗</a>'
+             '<div class="reel-prog" aria-hidden="true"><i data-reel-prog></i></div></div>'
+             '<div class="reel-thumbs" data-reel-thumbs role="list" aria-label="Videos"></div>'
+             '<div class="player-foot"><span data-reel-count>Videos hechos con IA</span><button type="button" class="reel-next" data-reel-next>Otro video ↻</button></div></div>'
              '<div class="float f1"><i>✓</i>Clases en español</div><div class="float f2"><i>★</i>Empieza gratis</div></div>')
     hero = ('<section class="hero"><div class="container hero-grid"><div><span class="eyebrow">Academia de inteligencia artificial en español</span>'
             '<h1>Aprende IA desde cero y <span class="gradient-text">crea tus propios videos y páginas web.</span></h1>'
@@ -80,20 +84,20 @@ def home():
     topics = ('<section class="section" style="padding:30px 0 6px"><div class="container"><p class="topics-label">Explora por tema</p>' + topic_chips() + '</div></section>')
     pack_poster = ('<article class="poster tone-sun gold" data-tags="video web pago"><div class="pcover"><span class="glyph" aria-hidden="true">+</span><span class="badge paid">Ahorra</span></div>'
                    '<div class="pbody"><h3><a class="stretch" href="/academia/precios/#pack">Pack: video + páginas web</a></h3><p class="pmeta">Los dos programas · pago único</p><p class="pprice"><span data-price="pack"></span> <small>ahorras <span data-ahorro></span></small></p></div></article>')
-    row_free = row('Empieza gratis', 'Sin tarjeta. Una clase para entender la IA y seis clases cortas para practicar.',
+    row_free = row('Empieza gratis', 'Sin tarjeta. Una clase para entender la IA y cinco clases cortas para practicar.',
                    [poster('masterclass'), poster('minicurso')] + [lesson_poster(l) for l in LESSONS], '<a class="link" href="/academia/clases/?tema=gratis">Ver todo →</a>')
     row_paid = row('Programas para crear', 'Cuando quieras producir tu propio proyecto: un video o una página web publicada.',
                    [poster('video'), poster('web'), pack_poster], '<a class="link" href="/academia/precios/">Precios y pack →</a>')
     como = section(head('Cómo funciona', 'De mirar una clase a publicar tu proyecto.', 'Un recorrido claro, con lo gratuito primero.')
                    + how_steps([('Mira la masterclass gratis', 'Una hora para entender qué puedes hacer hoy con IA y aprender a pedir bien.'),
-                                ('Practica con el minicurso', 'Seis clases cortas con ejercicio y descargable. También gratis.'),
+                                ('Practica con el minicurso', 'Cinco clases cortas con ejercicio y descargable. También gratis.'),
                                 ('Elige tu especialidad', 'Video con IA o páginas web: un programa guiado, con entregable por módulo.'),
                                 ('Crea y publica', 'Terminas con un video o una página real, y consultas por WhatsApp si te atascas.')]), alt=True)
     mini = lambda name, tag, price, items, href, btn, gold=False: ('<div class="plan%s"><span class="badge%s">%s</span><h3>%s</h3><div class="price">%s</div>%s<a class="btn%s block push" href="%s">%s</a></div>' % (
         ' featured' if gold else '', ' paid' if gold else ' free', tag, name, price, ticks(items), ' gold' if gold else ' ghost', href, btn))
     planes = section(head('Planes', 'Empieza gratis. Paga solo si quieres crear.', 'Sin suscripciones: cada programa es un pago único.')
                      + '<div class="grid-3">'
-                     + mini('Para empezar', 'Gratis', '<span class="amt" data-zero>S/ 0</span>', ['Masterclass: IA desde cero', 'Minicurso de 6 clases', 'Guía de prompts'], '/academia/masterclass/', 'Empezar gratis')
+                     + mini('Para empezar', 'Gratis', '<span class="amt" data-zero>S/ 0</span>', ['Masterclass: IA desde cero', 'Minicurso de 5 clases', 'Guía de prompts'], '/academia/masterclass/', 'Empezar gratis')
                      + mini('Genera videos con IA', 'Programa estrella', '<span class="amt" data-price="programa">S/ 99</span><span class="per">pago único</span>', ['8 módulos + 2 extras', 'Notebook y plantillas', 'Consultas por WhatsApp'], '/academia/video-ia/#precio', 'Reservar mi cupo', True)
                      + mini('Crea páginas web con IA', 'Ya disponible', '<span class="amt" data-price="web">S/ 69</span><span class="per">pago único</span>', ['8 módulos', 'Página real publicada', 'Consultas por WhatsApp'], '/academia/web-ia/#precio', 'Reservar mi cupo', True)
                      + '</div><p class="note gold" style="margin-top:22px"><strong>¿Los dos?</strong> El pack cuesta <b data-price="pack">S/ 135</b> y ahorras <b data-ahorro>S/ 33</b>. <a class="link" href="/academia/precios/#pack">Ver el pack →</a></p><p class="launch hide" data-launch style="margin-top:12px"></p>')

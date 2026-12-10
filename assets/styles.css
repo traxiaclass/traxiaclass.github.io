@@ -453,3 +453,61 @@ background:radial-gradient(340px 190px at 100% 0,rgba(182,107,255,.34),transpare
 @keyframes orbfloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
 @media(max-width:900px){.hero-orb{opacity:.28;right:-30px}}
 @media(prefers-reduced-motion:reduce){.mega-orb,.hero-orb{animation:none}.cover .art,.pcover .art{transition:none}}
+
+/* ---- v10b: reproductor del inicio (reel) y fichas de apps ---- */
+.player.reel{transform:none;padding:14px}
+.reel-screen{background:#0b0a22}
+.reel-screen:before,.reel-screen:after{display:none}
+.reel-media{position:absolute;inset:0}
+.reel-media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:reelin .7s ease both}
+.reel-media img{animation:reelin .7s ease both,reelzoom 9s ease-out both}
+@keyframes reelin{from{opacity:0}to{opacity:1}}
+@keyframes reelzoom{from{transform:scale(1.07)}to{transform:scale(1)}}
+.reel-screen:after{display:block;content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,31,.25) 0,transparent 30%,rgba(7,6,31,.78) 100%);clip-path:none;height:auto;left:0;right:0;bottom:0;z-index:1}
+.reel-cap{position:absolute;left:16px;bottom:18px;z-index:2;display:flex;flex-direction:column;gap:2px;max-width:70%;background:none;padding:0}
+.reel-cap b{font-family:var(--fd);font-size:clamp(1rem,1.9vw,1.3rem);letter-spacing:-.02em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.reel-cap span{font-size:.82rem;color:#d9d7ff}
+.reel-open{position:absolute;right:14px;bottom:16px;z-index:3;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.94);color:#15133b;font-weight:700;font-size:.78rem;transition:transform .2s}
+.reel-open:hover{transform:translateY(-2px)}
+.reel-prog{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;background:rgba(255,255,255,.14)}
+.reel-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cff,#ff6b9a,#ffc93c)}
+.reel-thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;margin-top:12px}
+.reel-thumb{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:1.5px solid rgba(255,255,255,.14);padding:0;background:#15133b;cursor:pointer;opacity:.6;transition:opacity .25s,transform .25s,border-color .25s}
+.reel-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.reel-thumb:hover{opacity:.95;transform:translateY(-2px)}
+.reel-thumb.on{opacity:1;border-color:#ffc93c;box-shadow:0 8px 22px -8px rgba(255,201,60,.55)}
+.reel-next{font:inherit;font-weight:700;font-size:.78rem;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 12px;cursor:pointer}
+.reel-next:hover{background:rgba(255,255,255,.18)}
+.player.reel .player-foot{justify-content:space-between}
+/* fichas de apps sobre las portadas */
+.apps{position:absolute;right:12px;bottom:12px;z-index:3;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 24px)}
+.app{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#fff;box-shadow:0 6px 16px -6px rgba(10,6,40,.55)}
+.app img{width:20px;height:20px;object-fit:contain;display:block}
+.app.txt{width:auto;height:auto;padding:5px 9px;border-radius:99px;font-size:.66rem;font-weight:800;color:#15133b;letter-spacing:.01em}
+.cover .apps{left:auto}
+.cover:has(.apps) .art{bottom:50px;height:62%}
+.pcover:has(.apps) .art{top:12%;width:72%}
+.poster.mini .pcover:has(.apps) .art{top:auto;bottom:44px;width:48%}
+.poster.mini .apps{right:8px;bottom:8px}
+@media(max-width:620px){.reel-thumbs{grid-template-columns:repeat(4,1fr)}.reel-thumb:nth-child(n+5){display:none}}
+@media(prefers-reduced-motion:reduce){.reel-media>*{animation:none}}
+.pcover .apps{left:14px;right:14px;bottom:104px;justify-content:flex-start}
+.pcover:has(.apps) .art{top:9%;width:68%}
+.poster.mini .pcover .apps{left:auto;right:8px;bottom:8px;max-width:calc(100% - 72px);justify-content:flex-end}
+.poster.mini .pcover:has(.apps) .art{top:auto;bottom:64px;width:42%}
+
+/* ---- v11: fotos/ilustraciones reales en las portadas, en vez del icono plano sobre degradado ---- */
+.cover.has-photo,.pcover.has-photo{background:#f4f1ff}
+.cover.has-photo:before,.pcover.has-photo:before{display:none}
+.cover.has-photo:after,.pcover.has-photo:after{content:'';display:block;position:absolute;inset:auto 0 0 0;left:0;right:0;bottom:0;top:auto;width:100%;height:58%;border-radius:0;transform:none;background:linear-gradient(180deg,rgba(10,8,34,0) 0%,rgba(10,8,34,.08) 40%,rgba(10,8,34,.66) 100%)}
+.cover.has-photo .glyph,.pcover.has-photo .glyph{display:none}
+.cover-photo{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .4s ease}
+.card.course:hover .cover.has-photo .cover-photo,.poster:hover .pcover.has-photo .cover-photo{transform:scale(1.045)}
+.cover.has-photo .badge,.pcover.has-photo .badge{z-index:2}
+@media(prefers-reduced-motion:reduce){.cover-photo{transition:none}}
+.reel-play{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.95);color:#15133b;font-size:1.25rem;padding-left:4px;box-shadow:0 14px 34px -10px rgba(0,0,0,.6);transition:transform .2s}
+.reel-play:hover{transform:translate(-50%,-50%) scale(1.08)}
+.reel-play[hidden]{display:none}
+.reel-media iframe{border:0;animation:none}
+.reel-screen.is-playing .reel-cap,.reel-screen.is-playing .reel-open,.reel-screen.is-playing .rec,.reel-screen.is-playing .reel-prog{display:none}
+.reel-screen.is-playing:after{display:none}

@@ -1,0 +1,4 @@
+Pon aqui los logos ORIGINALES (descargados de la pagina oficial de cada marca), con estos nombres exactos:
+chatgpt  gemini  claude  canva  powerpoint  google-slides  whatsapp  excel  google-sheets  google-forms  kaggle  google-drive  github
+Formato: .svg (ideal) o .png con fondo transparente. Ej.: assets/apps/excel.svg
+Despues ejecuta: python3 _build/build_pages.py   (o enviamelos y te devuelvo el sitio listo).

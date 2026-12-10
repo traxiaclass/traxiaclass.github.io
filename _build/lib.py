@@ -51,7 +51,7 @@ def shell(path, title, desc, body, area='', robots=''):
     nav = '<a class="m-only" href="/academia/clases/">Explorar clases</a>' + nav
     nav += '<a class="m-only" href="/academia/precios/">Programas y precios</a><a class="m-only" href="/academia/alumnos/">Acceso alumnos</a><a class="m-only" href="/academia/masterclass/">Empieza gratis</a>'
     mega = ('<div class="mega" id="mega" hidden><div class="container mega-grid"><div><strong>Explora por tema</strong>' + ''.join('<a href="/academia/clases/?tema=%s">%s</a>' % t for t in TOPICS) + '</div>'
-            '<div><strong>Para empezar · gratis</strong><a href="/academia/masterclass/">Masterclass: IA desde cero</a><a href="/academia/minicurso/">Minicurso de 6 clases</a><a href="/academia/masterclass/#guia">Guía de prompts</a></div>'
+            '<div><strong>Para empezar · gratis</strong><a href="/academia/masterclass/">Masterclass: IA desde cero</a><a href="/academia/minicurso/">Minicurso de 5 clases</a><a href="/academia/masterclass/#guia">Guía de prompts</a></div>'
             '<div><strong>Programas · para crear</strong><a href="/academia/video-ia/">Genera videos con IA <em data-price="programa"></em></a><a href="/academia/web-ia/">Crea páginas web con IA <em data-price="web"></em></a><a href="/academia/precios/#pack">Pack de los dos <em data-price="pack"></em></a></div>'
             '<a class="mega-cta" href="/academia/clases/"><img class="mega-orb" src="/assets/esfera.webp" width="150" height="145" alt="" loading="lazy"><b>Ver todo el catálogo</b><span>Filtra por tema, nivel y precio →</span></a></div></div>')
     topbar = ('<div class="topbar" data-topbar hidden><p>Primeros alumnos: video <b data-price="programa"></b> · web <b data-price="web"></b> · pack <b data-price="pack"></b> <a href="/academia/precios/">Ver programas →</a></p>'
@@ -68,6 +68,7 @@ def shell(path, title, desc, body, area='', robots=''):
     meta_robots = '<meta name="robots" content="%s">' % robots if robots else ''
     html = '''<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#07061f"><title>%(full)s</title><meta name="description" content="%(desc)s">
 <meta property="og:title" content="%(full)s"><meta property="og:description" content="%(desc)s"><meta property="og:type" content="website"><meta property="og:locale" content="es_PE">
 %(robots)s<link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="stylesheet" href="/assets/styles.css"></head>
@@ -104,19 +105,50 @@ TOPICS = [('ia', 'IA desde cero'), ('prompts', 'Prompts y herramientas'), ('nego
 TAGS = {'masterclass': 'ia negocio gratis principiante', 'minicurso': 'ia prompts web agentes gratis principiante', 'video': 'video pago intermedio', 'web': 'web agentes pago intermedio'}
 PRICEKEY = {'video': 'programa', 'web': 'web'}
 ART = {'masterclass': 'ia', 'minicurso': 'ias', 'video': 'video', 'web': 'web',
-       'l1': 'ias', 'l2': 'prompts', 'l3': 'presentaciones', 'l4': 'dominio', 'l5': 'agente', 'l6': 'excel',
+       'l1': 'ias', 'l2': 'prompts', 'l3': 'presentaciones', 'l5': 'agente', 'l6': 'excel',
        's-videos': 'video', 's-web': 'web', 's-agentes': 'servicio-agentes'}
 
 
+APPS = {'masterclass': ['chatgpt', 'gemini', 'claude'], 'minicurso': ['chatgpt', 'gemini', 'canva'],
+        'l1': ['chatgpt', 'gemini', 'canva'], 'l2': ['chatgpt', 'gemini'], 'l3': ['powerpoint', 'google-slides', 'canva'],
+        'l5': ['whatsapp', 'chatgpt'], 'l6': ['excel', 'google-sheets', 'google-forms'],
+        'video': ['kaggle', 'google-drive'], 'web': ['github', 'whatsapp'],
+        's-web': ['github', 'whatsapp'], 's-agentes': ['whatsapp', 'google-sheets']}
+APP_NAMES = {'chatgpt': 'ChatGPT', 'gemini': 'Gemini', 'claude': 'Claude', 'canva': 'Canva', 'powerpoint': 'PowerPoint',
+             'google-slides': 'Google Slides', 'whatsapp': 'WhatsApp', 'excel': 'Excel', 'google-sheets': 'Google Sheets',
+             'google-forms': 'Google Forms', 'kaggle': 'Kaggle', 'google-drive': 'Google Drive', 'github': 'GitHub'}
+
+
+def apps(k):
+    """Fichas de apps: usa el logo original de assets/apps/<app>.(svg|png|webp|jpg) si existe; si no, muestra el nombre."""
+    out = []
+    for a in APPS.get(k, []):
+        f = next((p for e in ('svg', 'png', 'webp', 'jpg') for p in [OUT / 'assets' / 'apps' / ('%s.%s' % (a, e))] if p.exists()), None)
+        n = APP_NAMES[a]
+        out.append('<span class="app" title="%s"><img src="/assets/apps/%s" alt="%s"></span>' % (n, f.name, n) if f else '<span class="app txt">%s</span>' % n)
+    return '<span class="apps">%s</span>' % ''.join(out) if out else ''
+
+
+def has_photo(k):
+    """True si hay una foto/ilustración real (JPG) para esta clase/servicio en assets/ilus/."""
+    return (OUT / 'assets' / 'ilus' / ('%s.jpg' % ART[k])).exists()
+
+
+def cover_cls(k):
+    """Clase extra para .cover/.pcover cuando hay foto real (cambia el estilo: foto de fondo en vez de icono plano)."""
+    return ' has-photo' if has_photo(k) else ''
+
+
 def art(k):
-    return '<img class="art" src="/assets/ilus/%s.svg" alt="" loading="lazy">' % ART[k]
+    if has_photo(k):
+        return '<img class="cover-photo" src="/assets/ilus/%s.jpg" alt="" loading="lazy">' % ART[k] + apps(k)
+    return '<img class="art" src="/assets/ilus/%s.svg" alt="" loading="lazy">' % ART[k] + apps(k)
 
 LESSONS = [('l1', '1. IAs gratuitas', 'Qué existe para texto, imagen, video y voz, y cómo elegir.', 'ia prompts gratis principiante'),
            ('l2', '2. Prompts para cada cosa', 'Estructura de un buen prompt y variantes para texto, imagen, video y guion.', 'prompts gratis principiante'),
            ('l3', '3. Presentaciones', 'De la idea a una presentación con IA.', 'negocio gratis principiante'),
-           ('l4', '4. Dominios', 'Qué es un dominio, cómo elegir uno y conectarlo a una página.', 'web gratis principiante'),
-           ('l5', '5. Agente de IA en tu web', 'Qué es, qué puede responder y cómo se añade.', 'agentes web gratis principiante'),
-           ('l6', '6. Web con Excel', 'Enviar los datos de un formulario a una hoja de cálculo.', 'web agentes gratis principiante')]
+           ('l5', '4. Agente de IA en tu web', 'Qué es, qué puede responder y cómo se añade.', 'agentes web gratis principiante'),
+           ('l6', '5. Web con Excel', 'Enviar los datos de un formulario a una hoja de cálculo.', 'web agentes gratis principiante')]
 
 
 def save_btn(k):
@@ -201,10 +233,10 @@ COURSES = {
                         title='Masterclass: IA desde cero',
                         desc='Entiende qué se puede hacer hoy con IA, aprende a pedir bien y descubre aplicaciones prácticas para tus tareas y tu negocio.',
                         meta=['45–60 min', 'Principiante', 'Clase grabada'], href='/academia/masterclass/', cta='Ver la masterclass'),
-    'minicurso': dict(tone='mint', tipo='gratis', badge='<span class="badge free">Gratis</span>', icon='6', gold=False,
+    'minicurso': dict(tone='mint', tipo='gratis', badge='<span class="badge free">Gratis</span>', icon='5', gold=False,
                       title='Minicurso: herramientas y prompts de IA',
-                      desc='Seis clases cortas para aplicar IA de inmediato: herramientas gratuitas, prompts, presentaciones, dominios, un agente en tu web y formularios conectados a Excel.',
-                      meta=['6 clases de 5–10 min', 'Principiante', 'Con plantillas'], href='/academia/minicurso/', cta='Ver el minicurso'),
+                      desc='Cinco clases cortas para aplicar IA de inmediato: herramientas gratuitas, prompts, presentaciones con IA, un agente en tu web y formularios conectados a Excel.',
+                      meta=['5 clases de 5–10 min', 'Principiante', 'Con plantillas'], href='/academia/minicurso/', cta='Ver el minicurso'),
     'video': dict(tone='sun', tipo='pago', badge='<span class="badge paid">Programa estrella</span>', icon='▶', gold=True,
                   title='Programa: Genera videos con IA',
                   desc='El flujo completo para producir tu propio video con IA: idea, guion, personajes, generación, corrección y montaje. Incluye notebook y plantillas.',
@@ -227,16 +259,17 @@ SERVICES = {
 
 def course_card(c):
     k = [x for x, v in COURSES.items() if v is c][0]
-    return ('<article class="card course tone-%s%s"><div class="cover">%s<span class="glyph" aria-hidden="true">%s</span>%s%s</div>'
+    return ('<article class="card course tone-%s%s"><div class="cover%s">%s<span class="glyph" aria-hidden="true">%s</span>%s%s</div>'
             '<div class="body"><h3>%s</h3><p>%s</p><div class="meta">%s</div><a class="link push stretch" href="%s">%s →</a></div></article>') % (
-        c['tone'], ' gold' if c['gold'] else '', art(k), c['icon'], c['badge'], save_btn(k), c['title'], c['desc'],
+        c['tone'], ' gold' if c['gold'] else '', cover_cls(k), art(k), c['icon'], c['badge'], save_btn(k), c['title'], c['desc'],
         ''.join('<span>%s</span>' % m for m in c['meta']), c['href'], c['cta'])
 
 
 def service_card(s):
-    return ('<a class="card course tone-%s" href="%s"><div class="cover">' + art('s-' + [x for x, v in SERVICES.items() if v is s][0]) + '<span class="glyph" aria-hidden="true">%s</span><span class="badge">Servicio</span></div>'
+    sk = 's-' + [x for x, v in SERVICES.items() if v is s][0]
+    return ('<a class="card course tone-%s" href="%s"><div class="cover%s">' + art(sk) + '<span class="glyph" aria-hidden="true">%s</span><span class="badge">Servicio</span></div>'
             '<div class="body"><h3>%s</h3><p>%s</p><div class="meta">%s</div><span class="link push">%s →</span></div></a>') % (
-        s['tone'], s['href'], s['icon'], s['title'], s['desc'], ''.join('<span>%s</span>' % m for m in s['meta']), s['cta'])
+        s['tone'], s['href'], cover_cls(sk), s['icon'], s['title'], s['desc'], ''.join('<span>%s</span>' % m for m in s['meta']), s['cta'])
 
 
 def field(id_, label, type_='text', req=True, full=False, ph='', ac=''):
@@ -269,15 +302,15 @@ def poster(k):
     """Tarjeta vertical tipo póster para carruseles y catálogo."""
     c = COURSES[k]
     price = '<span class="free">Gratis</span>' if c['tipo'] == 'gratis' else '<span data-price="%s"></span> <small>pago único</small>' % PRICEKEY[k]
-    return ('<article class="poster tone-%s%s" data-tags="%s"><div class="pcover">%s<span class="glyph" aria-hidden="true">%s</span>%s%s</div>'
+    return ('<article class="poster tone-%s%s" data-tags="%s"><div class="pcover%s">%s<span class="glyph" aria-hidden="true">%s</span>%s%s</div>'
             '<div class="pbody"><h3><a class="stretch" href="%s">%s</a></h3><p class="pmeta">%s</p><p class="pprice">%s</p></div></article>') % (
-        c['tone'], ' gold' if c['gold'] else '', TAGS[k], art(k), c['icon'], c['badge'], save_btn(k), c['href'], c['title'], ' · '.join(c['meta'][:2]), price)
+        c['tone'], ' gold' if c['gold'] else '', TAGS[k], cover_cls(k), art(k), c['icon'], c['badge'], save_btn(k), c['href'], c['title'], ' · '.join(c['meta'][:2]), price)
 
 
 def lesson_poster(l):
     k, t, d, tags = l
-    return ('<article class="poster mini tone-mint" data-tags="%s"><div class="pcover">%s<span class="glyph" aria-hidden="true">%s</span><span class="badge free">Gratis</span>%s</div>'
-            '<div class="pbody"><h3><a class="stretch" href="/academia/minicurso/#clases">%s</a></h3><p class="pmeta">%s</p></div></article>') % (tags, art(k), t[0], save_btn(k), t[3:], d)
+    return ('<article class="poster mini tone-mint" data-tags="%s"><div class="pcover%s">%s<span class="glyph" aria-hidden="true">%s</span><span class="badge free">Gratis</span>%s</div>'
+            '<div class="pbody"><h3><a class="stretch" href="/academia/minicurso/#clases">%s</a></h3><p class="pmeta">%s</p></div></article>') % (tags, cover_cls(k), art(k), t[0], save_btn(k), t[3:], d)
 
 
 def row(title, sub, items, link=''):

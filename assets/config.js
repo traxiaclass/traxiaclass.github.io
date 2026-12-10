@@ -72,6 +72,19 @@ window.TRAX = {
     otro: 'https://www.youtube.com/watch?v=sSZS1EICj-I&t=15s'              // Resultados: otro estilo
   },
 
+  // Reproductor del inicio ("Trabajos hechos con IA"). Cada elemento es un video tuyo.
+  //  - yt:    enlace de YouTube (la miniatura se toma sola). Al pulsar "Ver completo" se abre el video.
+  //  - video: (opcional) clip corto propio, ej. 'assets/reel/clip1.mp4' (5–10 s, sin audio, menos de 8 MB). Se reproduce en bucle en la pantalla.
+  //  - poster: (opcional) imagen de portada para el clip, ej. 'assets/reel/clip1.jpg'.
+  // Solo videos públicos. Cambia el orden o agrega los que quieras: se muestran de forma aleatoria.
+  reel: [
+    // auto: true => este video se reproduce solo (sin sonido) al abrir el inicio; con un clic se oye. Los demás cambian al azar.
+    { titulo: 'Mi trabajo con IA', tipo: 'Video destacado', yt: 'https://youtu.be/SmNQ6ngxRP4', auto: true },
+    { titulo: 'Storytelling', tipo: 'Historia contada con IA', yt: 'https://youtu.be/LA0decE5z1s' },
+    { titulo: 'Anime 2D', tipo: 'Estilo anime con personajes propios', yt: 'https://www.youtube.com/watch?v=KD8500yL7Go' },
+    { titulo: 'Otros estilos', tipo: 'Producto, publicidad y formatos cortos', yt: 'https://www.youtube.com/watch?v=sSZS1EICj-I' }
+  ],
+
   // Páginas web de ejemplo (sección Resultados). Pon la URL cuando estén publicadas.
   webs: [
     { titulo: 'SmartFit Mode', tipo: 'Página de presencia', img: 'assets/web-smartfit.jpg', url: 'https://61239578-cell.github.io/qtrabajo-20-11-2026-propuesta-de-valor-pivoteado/' },

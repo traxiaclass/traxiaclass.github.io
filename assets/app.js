@@ -106,7 +106,7 @@
     box.innerHTML = '';
     const btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-label', `Reproducir: ${title}`);
     if (y.id) btn.style.backgroundImage = `url(https://i.ytimg.com/vi/${y.id}/hqdefault.jpg)`; else btn.style.background = 'var(--panel2)';
-    btn.addEventListener('click', () => { const f = document.createElement('iframe'); f.src = src; f.title = title; f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; box.innerHTML = ''; box.append(f); });
+    btn.addEventListener('click', () => { const f = document.createElement('iframe'); f.src = src; f.title = title; f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; box.innerHTML = ''; box.append(f); });
     box.append(btn);
   });
 
@@ -197,4 +197,45 @@
   // Pestañas fijas en páginas de clase
   const pgt = $('.page-tabs'), hd = $('.site-header');
   if (pgt && hd) { const d = pgt.cloneNode(true); d.className = 'tabs-dock'; document.body.append(d); const f = () => { d.style.top = hd.offsetHeight + 'px'; d.classList.toggle('on', pgt.getBoundingClientRect().bottom < hd.offsetHeight); }; addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f(); }
+
+  // Reproductor del inicio: videos propios, cambio aleatorio y miniaturas (lee T.reel en config.js)
+  const reel = $('[data-reel]');
+  if (reel) {
+    const item = r => { const y = ytParse(r.yt); const id = y && y.id; return { t: r.titulo || '', k: r.tipo || '', v: r.video || '', id, auto: !!r.auto,
+      p: r.poster || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : ''), big: id ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : '', url: id ? `https://youtu.be/${id}` : (r.url || '') }; };
+    let list = (T.reel || []).map(item).filter(x => x.v || x.p);
+    if (!list.length) list = ['hiperrealista', 'storytelling', 'anime', 'otro'].map(k => item({ yt: (T.videos || {})[k], titulo: ({ hiperrealista: 'Historia hiperrealista', storytelling: 'Storytelling', anime: 'Anime 2D', otro: 'Otros estilos' })[k] })).filter(x => x.id);
+    const media = $('[data-reel-media]', reel), title = $('[data-reel-title]', reel), type = $('[data-reel-type]', reel), open = $('[data-reel-open]', reel),
+      thumbs = $('[data-reel-thumbs]', reel), playBtn = $('[data-reel-play]', reel), scr = $('.reel-screen', reel), prog = $('[data-reel-prog]', reel), count = $('[data-reel-count]', reel), next = $('[data-reel-next]', reel);
+    if (!list.length) { reel.hidden = true; } else {
+      let playing = false;
+      // referrerPolicy evita el "Error 153/450" de YouTube (el embed necesita recibir un Referer válido).
+      const embed = (it, mute) => { const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${it.id}?autoplay=1&mute=${mute ? 1 : 0}&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=${it.id}`;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = it.t || 'Video'; f.setAttribute('frameborder', '0'); f.referrerPolicy = 'strict-origin-when-cross-origin'; return f; };
+      let cur = -1, hov = false;
+      const rand = () => { if (list.length < 2) return 0; let n; do { n = Math.floor(Math.random() * list.length); } while (n === cur); return n; };
+      const show = (n, play, mute) => {
+        cur = n; const it = list[n]; media.innerHTML = ''; playing = !!(play && it.id && !it.v); scr.classList.toggle('is-playing', playing); playBtn.hidden = !(it.id && !it.v) || playing;
+        let el;
+        if (playing) { el = embed(it, mute); }
+        else if (it.v) { el = document.createElement('video'); el.src = BASE + it.v; el.muted = true; el.loop = true; el.playsInline = true; el.autoplay = true; if (it.p) el.poster = it.p.startsWith('http') ? it.p : BASE + it.p; el.play && el.play().catch(() => {}); }
+        else { el = new Image(); el.alt = it.t; el.src = it.big || it.p; el.onerror = () => { if (it.p && el.src !== it.p) el.src = it.p; }; el.onload = () => { if (el.naturalWidth <= 120 && it.p) el.src = it.p; }; }
+        media.append(el);
+        title.textContent = it.t; type.textContent = it.k; if (it.url) { open.href = it.url; open.hidden = false; } else open.hidden = true;
+        $$('.reel-thumb', thumbs).forEach((b, i) => { b.classList.toggle('on', i === n); b.setAttribute('aria-current', i === n ? 'true' : 'false'); });
+        count.textContent = `Video ${n + 1} de ${list.length}`;
+      };
+      // Miniaturas y botón "Otro video": navegación manual (el video destacado NO cambia solo).
+      list.forEach((it, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'reel-thumb'; b.setAttribute('role', 'listitem'); b.setAttribute('aria-label', it.t || `Video ${i + 1}`);
+        if (it.p) { const im = new Image(); im.src = it.p.startsWith('http') ? it.p : BASE + it.p; im.alt = ''; im.loading = 'lazy'; b.append(im); } b.addEventListener('click', () => show(i, true, true)); thumbs.append(b); });
+      next && next.addEventListener('click', () => show(rand(), true, true));
+      reel.addEventListener('mouseenter', () => hov = true); reel.addEventListener('mouseleave', () => hov = false);
+      playBtn.addEventListener('click', () => show(cur, true, false));
+      // Barra de progreso: solo decoraba el cambio automático; como ahora no hay cambio automático, se oculta.
+      const progWrap = prog && prog.closest('.reel-prog'); if (progWrap) progWrap.hidden = true;
+      // El video marcado con auto:true en config.js es el que se muestra siempre, reproduciéndose solo (silenciado) sin pulsar play.
+      const first = list.findIndex(x => x.auto && x.id);
+      first >= 0 ? show(first, true, true) : show(0, true, true);
+    }
+  }
 })();
