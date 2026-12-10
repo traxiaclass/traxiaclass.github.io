@@ -149,6 +149,11 @@ button[disabled]{opacity:.6;cursor:wait}
   if (qc && ['programa', 'web', 'pack'].indexOf(qc) > -1) $('interes').value = qc;
   $('interes').addEventListener('change', setPrecio);
   setPrecio();
+    if (T.leadsEndpoint) {
+    fetch(T.leadsEndpoint + '?accion=precios').then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok && j.precios) { T.precios = j.precios; live = true; setPrecio(); }
+    }).catch(function () {});
+  }
 
   // Medios de pago disponibles según config.js
   var medios = [];
