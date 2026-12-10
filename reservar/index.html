@@ -65,9 +65,9 @@ button[disabled]{opacity:.6;cursor:wait}
 
       <label for="interes">Qué quieres aprender</label>
       <select id="interes" name="interes">
-        <option>Curso de IA en vivo (grupo)</option>
-        <option>IA para mi negocio</option>
-        <option>Crear contenido con IA</option>
+        <option value="programa">Programa: Genera videos con IA</option>
+        <option value="web">Curso: Crea páginas web con IA</option>
+        <option value="pack">Pack: video + páginas web</option>
       </select>
 
       <label for="horario">Horario preferido</label>
@@ -113,7 +113,7 @@ button[disabled]{opacity:.6;cursor:wait}
 <script>
 (function () {
   var T = window.TRAX || {};
-  var PEN = T.precioPen || 149, USD = T.precioUsd || 40;
+    var PEN = 0, USD = 0;
   var WA = T.whatsapp || '';
   var t0 = Date.now(), ss = null;
   try { ss = window.sessionStorage; } catch (e) {}
@@ -136,8 +136,19 @@ button[disabled]{opacity:.6;cursor:wait}
       history.back();
     }
   });
-  $('precio').textContent = 'S/ ' + PEN;
-  $('precioUsd').textContent = '· US$ ' + USD + ' internacional';
+  var L = T.lanzamiento || {}, until = L.hasta ? new Date(L.hasta + 'T23:59:59') : null;
+  var live = L.activa !== false && (!until || until > new Date());
+  function setPrecio() {
+    var p = (T.precios || {})[$('interes').value];
+    if (p) { var x = live ? p : (p.reg || p); PEN = x.PEN; USD = x.USD; }
+    else { PEN = T.precioPen || 149; USD = T.precioUsd || 40; }
+    $('precio').textContent = 'S/ ' + PEN;
+    $('precioUsd').textContent = '· US$ ' + USD + ' internacional';
+  }
+  var qc = new URLSearchParams(location.search).get('curso');
+  if (qc && ['programa', 'web', 'pack'].indexOf(qc) > -1) $('interes').value = qc;
+  $('interes').addEventListener('change', setPrecio);
+  setPrecio();
 
   // Medios de pago disponibles según config.js
   var medios = [];
