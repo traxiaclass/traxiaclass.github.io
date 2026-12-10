@@ -63,7 +63,7 @@ def hub():
           'La Academia de Trax IA Class: masterclass y minicurso gratuitos, programa para generar videos con IA y curso de páginas web con IA.',
           page_hero(ac_crumbs(('', 'Tu ruta')), 'Academia', 'Una ruta clara para aprender IA y crear con ella.',
                     'Primero lo gratuito, para entender y practicar. Después eliges una especialidad: producir videos o crear páginas web.',
-                    '<div class="actions"><a class="btn" href="/academia/masterclass/">Empezar con la masterclass</a><a class="btn gold" href="/academia/precios/">Ver programas y precios</a></div>')
+                    '<div class="actions"><a class="btn" href="/academia/masterclass/">Empezar con la masterclass</a><a class="btn gold" href="/academia/precios/">Ver programas y precios</a></div>', orb=True)
           + etapa1 + etapa2 + guia + servicios, 'academia')
 
 

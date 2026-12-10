@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" fill="none" role="img" aria-hidden="true">
+<rect x="24" y="24" width="152" height="112" rx="16" fill="#fff"/>
+<circle cx="40" cy="38" r="4" fill="#ff6b9a"/><circle cx="52" cy="38" r="4" fill="#ffc93c"/><circle cx="64" cy="38" r="4" fill="#0fb59b"/>
+<rect x="36" y="52" width="82" height="12" rx="6" fill="#8b5cff" opacity=".9"/>
+<rect x="36" y="72" width="128" height="8" rx="4" fill="#15133b" opacity=".18"/>
+<rect x="36" y="86" width="104" height="8" rx="4" fill="#15133b" opacity=".18"/>
+<rect x="36" y="104" width="112" height="20" rx="10" fill="#15133b" opacity=".92"/>
+<text x="46" y="118" font-family="monospace" font-size="9" font-weight="700" fill="#ffc93c">Escribe tu prompt</text>
+<rect x="136" y="108" width="3" height="12" fill="#fff"/>
+<path d="M170 24l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffc93c"/>
+</svg>

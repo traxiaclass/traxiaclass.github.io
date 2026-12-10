@@ -61,7 +61,7 @@ def home():
                         + '<div class="grid-3">' + ''.join(service_card(SERVICES[k]) for k in ('videos', 'web', 'agentes')) + '</div>'
                         '<div class="actions"><a class="btn" href="/servicios/cotizar/">Pedir una propuesta</a><a class="btn ghost" href="/servicios/">Ver todos los servicios</a></div>')
 
-    creador = section('<div class="card" style="flex-direction:row;gap:24px;align-items:center;flex-wrap:wrap"><div class="avatar">EB</div>'
+    creador = section('<div class="card" style="flex-direction:row;gap:24px;align-items:center;flex-wrap:wrap"><div class="avatar">' + ('<img src="/assets/eliot.jpg" alt="Eliot Brayan Ttito Carrion">' if (OUT / 'assets' / 'eliot.jpg').exists() else 'EB') + '</div>'
                       '<div style="flex:1;min-width:260px"><h3>Detrás de Trax IA Class: Eliot Brayan Ttito Carrion</h3><p>Creo videos y páginas web con IA, y enseño lo que voy descubriendo. Soy estudiante de Administración y de Marketing, y me gusta probar, aprender y compartir el proceso.</p></div>'
                       '<a class="btn ghost" href="/nosotros/">Conocer más</a></div>', alt=True)
 

@@ -53,7 +53,7 @@ def shell(path, title, desc, body, area='', robots=''):
     mega = ('<div class="mega" id="mega" hidden><div class="container mega-grid"><div><strong>Explora por tema</strong>' + ''.join('<a href="/academia/clases/?tema=%s">%s</a>' % t for t in TOPICS) + '</div>'
             '<div><strong>Para empezar · gratis</strong><a href="/academia/masterclass/">Masterclass: IA desde cero</a><a href="/academia/minicurso/">Minicurso de 6 clases</a><a href="/academia/masterclass/#guia">Guía de prompts</a></div>'
             '<div><strong>Programas · para crear</strong><a href="/academia/video-ia/">Genera videos con IA <em data-price="programa"></em></a><a href="/academia/web-ia/">Crea páginas web con IA <em data-price="web"></em></a><a href="/academia/precios/#pack">Pack de los dos <em data-price="pack"></em></a></div>'
-            '<a class="mega-cta" href="/academia/clases/"><b>Ver todo el catálogo</b><span>Filtra por tema, nivel y precio →</span></a></div></div>')
+            '<a class="mega-cta" href="/academia/clases/"><img class="mega-orb" src="/assets/esfera.webp" width="150" height="145" alt="" loading="lazy"><b>Ver todo el catálogo</b><span>Filtra por tema, nivel y precio →</span></a></div></div>')
     topbar = ('<div class="topbar" data-topbar hidden><p>Primeros alumnos: video <b data-price="programa"></b> · web <b data-price="web"></b> · pack <b data-price="pack"></b> <a href="/academia/precios/">Ver programas →</a></p>'
               '<button type="button" aria-label="Cerrar aviso">×</button></div>')
     search = ('<div class="ov" id="search" hidden role="dialog" aria-modal="true" aria-label="Buscar"><div class="ov-box"><div class="ov-in"><input type="search" placeholder="Busca una clase, un tema o un servicio" aria-label="Buscar" autocomplete="off"><button type="button" class="x" aria-label="Cerrar">×</button></div>'
@@ -70,9 +70,9 @@ def shell(path, title, desc, body, area='', robots=''):
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07061f"><title>%(full)s</title><meta name="description" content="%(desc)s">
 <meta property="og:title" content="%(full)s"><meta property="og:description" content="%(desc)s"><meta property="og:type" content="website"><meta property="og:locale" content="es_PE">
-%(robots)s<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/styles.css"></head>
+%(robots)s<link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="stylesheet" href="/assets/styles.css"></head>
 <body><div class="edges" aria-hidden="true"><div class="edge l"><i></i></div><div class="edge r"><i></i></div></div><a class="skip" href="#main">Saltar al contenido</a>%(topbar)s
-<header class="site-header"><div class="container nav-wrap"><a class="brand" href="/"><span class="brand-mark">T</span>Trax IA Class</a>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="/"><img class="brand-logo" src="/assets/logo.png" width="40" height="40" alt="">Trax IA Class</a>
 <button class="explore-btn" type="button" aria-expanded="false" aria-controls="mega">Explorar <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <nav class="nav-links" aria-label="Navegación principal">%(nav)s</nav>
 <div class="nav-actions"><button class="icon-btn" type="button" data-search aria-label="Buscar"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -81,7 +81,7 @@ def shell(path, title, desc, body, area='', robots=''):
 <button class="menu-toggle" aria-expanded="false" aria-label="Abrir menú">☰</button></div>%(mega)s%(sub)s</header>
 <main id="main">%(body)s</main>
 <footer class="site-footer"><div class="container"><div class="footer-grid">
-<div><a class="brand" href="/"><span class="brand-mark">T</span>Trax IA Class</a><p>Academia de IA en español y estudio creativo: videos y páginas web hechos con inteligencia artificial.</p></div>
+<div><a class="brand" href="/"><img class="brand-logo" src="/assets/logo.png" width="40" height="40" alt="">Trax IA Class</a><p>Academia de IA en español y estudio creativo: videos y páginas web hechos con inteligencia artificial.</p></div>
 <div><strong>Academia</strong><a href="/academia/masterclass/">Masterclass gratuita</a><a href="/academia/minicurso/">Minicurso gratuito</a><a href="/academia/video-ia/">Programa de video con IA</a><a href="/academia/web-ia/">Curso de páginas web con IA</a><a href="/academia/precios/">Precios y pagos</a><a href="/academia/alumnos/">Acceso alumnos</a></div>
 <div><strong>Servicios</strong><a href="/servicios/videos/">Videos con IA</a><a href="/servicios/web/">Páginas web</a><a href="/servicios/agentes/">Agentes y automatización</a><a href="/servicios/cotizar/">Pedir propuesta</a></div>
 <div><strong>Trax IA Class</strong><a href="/resultados/">Resultados</a><a href="/nosotros/">Nosotros</a><a href="/contacto/">Contacto</a><a data-yt-channel href="#">YouTube</a></div>
@@ -103,6 +103,14 @@ def write(path, title, desc, body, area='', robots=''):
 TOPICS = [('ia', 'IA desde cero'), ('prompts', 'Prompts y herramientas'), ('negocio', 'IA para tu negocio'), ('video', 'Video con IA'), ('web', 'Páginas web'), ('agentes', 'Agentes y automatización')]
 TAGS = {'masterclass': 'ia negocio gratis principiante', 'minicurso': 'ia prompts web agentes gratis principiante', 'video': 'video pago intermedio', 'web': 'web agentes pago intermedio'}
 PRICEKEY = {'video': 'programa', 'web': 'web'}
+ART = {'masterclass': 'ia', 'minicurso': 'ias', 'video': 'video', 'web': 'web',
+       'l1': 'ias', 'l2': 'prompts', 'l3': 'presentaciones', 'l4': 'dominio', 'l5': 'agente', 'l6': 'excel',
+       's-videos': 'video', 's-web': 'web', 's-agentes': 'servicio-agentes'}
+
+
+def art(k):
+    return '<img class="art" src="/assets/ilus/%s.svg" alt="" loading="lazy">' % ART[k]
+
 LESSONS = [('l1', '1. IAs gratuitas', 'Qué existe para texto, imagen, video y voz, y cómo elegir.', 'ia prompts gratis principiante'),
            ('l2', '2. Prompts para cada cosa', 'Estructura de un buen prompt y variantes para texto, imagen, video y guion.', 'prompts gratis principiante'),
            ('l3', '3. Presentaciones', 'De la idea a una presentación con IA.', 'negocio gratis principiante'),
@@ -125,8 +133,9 @@ def crumbs(*items):
     return '<div class="crumbs">' + ' / '.join(parts) + '</div>'
 
 
-def page_hero(crumb_html, eyebrow, title, lead, extra='', gold=False):
-    return ('<section class="page-hero%s"><div class="container">%s<span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p>%s</div></section>'
+def page_hero(crumb_html, eyebrow, title, lead, extra='', gold=False, orb=False):
+    orb = '<img class="hero-orb" src="/assets/esfera.webp" width="420" height="406" alt="" aria-hidden="true">' if orb else ''
+    return (('<section class="page-hero%s"><div class="container">' + orb + '%s<span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p>%s</div></section>')
             % (' gold' if gold else '', crumb_html, eyebrow, title, lead, extra))
 
 
@@ -218,14 +227,14 @@ SERVICES = {
 
 def course_card(c):
     k = [x for x, v in COURSES.items() if v is c][0]
-    return ('<article class="card course tone-%s%s"><div class="cover"><span class="glyph" aria-hidden="true">%s</span>%s%s</div>'
+    return ('<article class="card course tone-%s%s"><div class="cover">%s<span class="glyph" aria-hidden="true">%s</span>%s%s</div>'
             '<div class="body"><h3>%s</h3><p>%s</p><div class="meta">%s</div><a class="link push stretch" href="%s">%s →</a></div></article>') % (
-        c['tone'], ' gold' if c['gold'] else '', c['icon'], c['badge'], save_btn(k), c['title'], c['desc'],
+        c['tone'], ' gold' if c['gold'] else '', art(k), c['icon'], c['badge'], save_btn(k), c['title'], c['desc'],
         ''.join('<span>%s</span>' % m for m in c['meta']), c['href'], c['cta'])
 
 
 def service_card(s):
-    return ('<a class="card course tone-%s" href="%s"><div class="cover"><span class="glyph" aria-hidden="true">%s</span><span class="badge">Servicio</span></div>'
+    return ('<a class="card course tone-%s" href="%s"><div class="cover">' + art('s-' + [x for x, v in SERVICES.items() if v is s][0]) + '<span class="glyph" aria-hidden="true">%s</span><span class="badge">Servicio</span></div>'
             '<div class="body"><h3>%s</h3><p>%s</p><div class="meta">%s</div><span class="link push">%s →</span></div></a>') % (
         s['tone'], s['href'], s['icon'], s['title'], s['desc'], ''.join('<span>%s</span>' % m for m in s['meta']), s['cta'])
 
@@ -260,15 +269,15 @@ def poster(k):
     """Tarjeta vertical tipo póster para carruseles y catálogo."""
     c = COURSES[k]
     price = '<span class="free">Gratis</span>' if c['tipo'] == 'gratis' else '<span data-price="%s"></span> <small>pago único</small>' % PRICEKEY[k]
-    return ('<article class="poster tone-%s%s" data-tags="%s"><div class="pcover"><span class="glyph" aria-hidden="true">%s</span>%s%s</div>'
+    return ('<article class="poster tone-%s%s" data-tags="%s"><div class="pcover">%s<span class="glyph" aria-hidden="true">%s</span>%s%s</div>'
             '<div class="pbody"><h3><a class="stretch" href="%s">%s</a></h3><p class="pmeta">%s</p><p class="pprice">%s</p></div></article>') % (
-        c['tone'], ' gold' if c['gold'] else '', TAGS[k], c['icon'], c['badge'], save_btn(k), c['href'], c['title'], ' · '.join(c['meta'][:2]), price)
+        c['tone'], ' gold' if c['gold'] else '', TAGS[k], art(k), c['icon'], c['badge'], save_btn(k), c['href'], c['title'], ' · '.join(c['meta'][:2]), price)
 
 
 def lesson_poster(l):
     k, t, d, tags = l
-    return ('<article class="poster mini tone-mint" data-tags="%s"><div class="pcover"><span class="glyph" aria-hidden="true">%s</span><span class="badge free">Gratis</span>%s</div>'
-            '<div class="pbody"><h3><a class="stretch" href="/academia/minicurso/#clases">%s</a></h3><p class="pmeta">%s</p></div></article>') % (tags, t[0], save_btn(k), t[3:], d)
+    return ('<article class="poster mini tone-mint" data-tags="%s"><div class="pcover">%s<span class="glyph" aria-hidden="true">%s</span><span class="badge free">Gratis</span>%s</div>'
+            '<div class="pbody"><h3><a class="stretch" href="/academia/minicurso/#clases">%s</a></h3><p class="pmeta">%s</p></div></article>') % (tags, art(k), t[0], save_btn(k), t[3:], d)
 
 
 def row(title, sub, items, link=''):

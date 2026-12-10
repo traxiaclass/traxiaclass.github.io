@@ -433,3 +433,23 @@ background:radial-gradient(340px 190px at 100% 0,rgba(182,107,255,.34),transpare
 @media(max-width:420px){.cv-opts{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.edge i{animation:none;display:none}.cv-opt:hover{transform:none}}
 .split .table-wrap table{min-width:0}.split .table-wrap td:first-child{white-space:nowrap}
+
+/* ---- v10: logo real, ilustraciones por clase y esfera 3D ---- */
+.brand-logo{width:40px;height:40px;border-radius:50%;flex:none;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 6px 18px -6px rgba(124,108,245,.9)}
+.site-footer .brand-logo{width:44px;height:44px}
+.cover .art,.pcover .art{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 12px 22px rgba(10,6,40,.35))}
+.cover .art{right:22px;bottom:12px;height:72%;width:auto;max-width:56%}
+.pcover .art{left:50%;top:15%;width:80%;height:auto;transform:translateX(-50%)}
+.poster.mini .pcover .art{left:auto;right:8px;top:auto;bottom:8px;width:58%;transform:none}
+.poster:hover .pcover .art,.card.course:hover .cover .art{transform:translateY(-3px) scale(1.03)}
+.poster:hover .pcover .art{transform:translateX(-50%) translateY(-3px) scale(1.03)}
+.poster.mini:hover .pcover .art{transform:translateY(-3px) scale(1.03)}
+.cover .art,.pcover .art{transition:transform .3s ease}
+.mega-cta{position:relative;overflow:hidden}
+.mega-orb{position:absolute;right:-18px;top:-14px;width:178px;height:auto;pointer-events:none;filter:drop-shadow(0 14px 26px rgba(139,92,255,.55));animation:orbfloat 7s ease-in-out infinite}
+.mega-cta b,.mega-cta span{position:relative;z-index:1}
+.page-hero{position:relative}
+.hero-orb{position:absolute;right:max(24px,calc(50% - 560px));top:50%;width:clamp(180px,26vw,360px);height:auto;transform:translateY(-50%);pointer-events:none;filter:drop-shadow(0 30px 60px rgba(139,92,255,.55));animation:orbfloat 8s ease-in-out infinite}
+@keyframes orbfloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media(max-width:900px){.hero-orb{opacity:.28;right:-30px}}
+@media(prefers-reduced-motion:reduce){.mega-orb,.hero-orb{animation:none}.cover .art,.pcover .art{transition:none}}
