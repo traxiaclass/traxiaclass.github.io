@@ -96,17 +96,51 @@
   $$('[data-guia-none]').forEach(el => el.classList.toggle('hide', !!T.guiaUrl));
   $$('[data-pay-link]').forEach(a => { if (T.paypalUrl) { a.href = T.paypalUrl; a.target = '_blank'; a.rel = 'noopener'; } });
 
+  // --- YouTube robusto (evita Error 153/150/101) ---
+  // Usa la API oficial de iframes: ella misma envía origin y referrer correctos. Si falla, muestra miniatura + enlace.
+  const ytOrigin = /^https?:/.test(location.protocol) ? location.origin : '';
+  const ytReady = new Promise(res => {
+    if (window.YT && window.YT.Player) return res(true);
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { try { prev && prev(); } catch (_) {} res(true); };
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.async = true; s.onerror = () => res(false); document.head.append(s);
+    setTimeout(() => res(!!(window.YT && window.YT.Player)), 8000);
+  });
+  const ytFallback = (wrap, id, title) => { wrap.innerHTML = ''; const a = document.createElement('a'); a.href = `https://www.youtube.com/watch?v=${id}`; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', 'Ver en YouTube: ' + (title || 'video')); a.style.cssText = `position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:18px;color:#fff;font-weight:700;text-decoration:none;background:linear-gradient(180deg,transparent 40%,rgba(7,6,31,.85)),url(https://i.ytimg.com/vi/${id}/hqdefault.jpg) center/cover`;
+    a.textContent = '▶ Ver en YouTube'; wrap.append(a); };
+  // Crea un reproductor dentro de "wrap". opts: { mute, loop, autoplay }
+  const ytMount = (wrap, y, title, opts) => {
+    opts = opts || {}; const holder = document.createElement('div'); wrap.append(holder);
+    const vars = { autoplay: opts.autoplay === false ? 0 : 1, mute: opts.mute ? 1 : 0, playsinline: 1, rel: 0, modestbranding: 1 };
+    if (ytOrigin) vars.origin = ytOrigin;
+    if (y.id && opts.loop) { vars.loop = 1; vars.playlist = y.id; }
+    if (y.list) { vars.listType = 'playlist'; vars.list = y.list; }
+    ytReady.then(ok => {
+      if (!wrap.isConnected) return;
+      if (!ok) { if (y.id) ytFallback(wrap, y.id, title); return; }
+      try {
+        const cfg = { host: 'https://www.youtube.com', width: '100%', height: '100%', playerVars: vars, events: {
+          onReady: e => { try { if (opts.mute) e.target.mute(); if (vars.autoplay) e.target.playVideo(); } catch (_) {} },
+          onStateChange: e => { if (opts.loop && e.data === 0) { try { e.target.seekTo(0); e.target.playVideo(); } catch (_) {} } },
+          onError: () => { if (y.id) ytFallback(wrap, y.id, title); else wrap.innerHTML = '<a href="https://www.youtube.com/" target="_blank" rel="noopener" style="color:#fff;padding:20px;display:block">Ver en YouTube</a>'; }
+        } };
+        if (y.id) cfg.videoId = y.id;
+        new window.YT.Player(holder, cfg);
+      } catch (_) { if (y.id) ytFallback(wrap, y.id, title); }
+    });
+  };
+
   // YouTube: carga bajo demanda (no descarga nada hasta que se pulsa play)
   const ytParse = v => { v = (v || '').trim(); if (!v) return null; const l = v.match(/[?&]list=([\w-]+)/); if (l && !/[?&]v=/.test(v)) return { list: l[1] };
     const m = v.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || v.match(/^([\w-]{11})$/); return m ? { id: m[1] } : (/^PL[\w-]+$/.test(v) ? { list: v } : null); };
   $$('[data-yt]').forEach(box => {
     const y = ytParse((T.videos || {})[box.dataset.yt]); if (!y) return;
     const title = box.dataset.title || 'Video';
-    const src = y.id ? `https://www.youtube-nocookie.com/embed/${y.id}?autoplay=1&rel=0` : `https://www.youtube-nocookie.com/embed/videoseries?list=${y.list}&autoplay=1&rel=0`;
     box.innerHTML = '';
     const btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-label', `Reproducir: ${title}`);
     if (y.id) btn.style.backgroundImage = `url(https://i.ytimg.com/vi/${y.id}/hqdefault.jpg)`; else btn.style.background = 'var(--panel2)';
-    btn.addEventListener('click', () => { const f = document.createElement('iframe'); f.src = src; f.title = title; f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; box.innerHTML = ''; box.append(f); });
+    btn.addEventListener('click', () => { box.innerHTML = ''; const wrap = document.createElement('div'); wrap.style.cssText = 'position:absolute;inset:0;width:100%;height:100%'; box.append(wrap); ytMount(wrap, y, title, { mute: false, loop: false }); });
     box.append(btn);
   });
 
@@ -210,8 +244,7 @@
     if (!list.length) { reel.hidden = true; } else {
       let playing = false;
       // referrerPolicy evita el "Error 153/450" de YouTube (el embed necesita recibir un Referer válido).
-      const embed = (it, mute) => { const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${it.id}?autoplay=1&mute=${mute ? 1 : 0}&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=${it.id}`;
-        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = it.t || 'Video'; f.setAttribute('frameborder', '0'); f.referrerPolicy = 'strict-origin-when-cross-origin'; return f; };
+      const embed = (it, mute) => { const wrap = document.createElement('div'); wrap.className = 'yt-wrap'; wrap.style.background = '#0b0a22'; ytMount(wrap, { id: it.id }, it.t || 'Video', { mute: !!mute, loop: true }); return wrap; };
       let cur = -1, hov = false;
       const rand = () => { if (list.length < 2) return 0; let n; do { n = Math.floor(Math.random() * list.length); } while (n === cur); return n; };
       const show = (n, play, mute) => {

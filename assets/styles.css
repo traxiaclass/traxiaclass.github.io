@@ -511,3 +511,7 @@ background:radial-gradient(340px 190px at 100% 0,rgba(182,107,255,.34),transpare
 .reel-media iframe{border:0;animation:none}
 .reel-screen.is-playing .reel-cap,.reel-screen.is-playing .reel-open,.reel-screen.is-playing .rec,.reel-screen.is-playing .reel-prog{display:none}
 .reel-screen.is-playing:after{display:none}
+
+/* Reproductor YouTube (API): el iframe ocupa todo el contenedor */
+.yt-wrap{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.yt-wrap iframe,.video>div iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
