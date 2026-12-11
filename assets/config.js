@@ -35,7 +35,7 @@ window.TRAX = {
   mercadoPagoAuto: false,
 
   // Asistente con IA (Gemini). Pon true DESPUÉS de desplegar la función "asistente" en Supabase. La clave de Gemini NUNCA va aquí.
-  asistente: false,
+  asistente: true,
 
   // Canal de YouTube (opcional, se mostrará en el pie de página)
   youtubeChannel: 'https://www.youtube.com/@TraxIAclass',
