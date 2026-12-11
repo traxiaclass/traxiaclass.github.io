@@ -85,8 +85,8 @@
       async comprar() {
         const u = await user(true); if (!u) return; bar(u);
         const kind = qs('t') === 'pack' ? 'pack' : 'course', slug = qs('s') || '';
-        const { data: item } = await sb.from(kind === 'pack' ? 'packs' : 'courses').select('*').eq('slug', slug).maybeSingle();
-        if (!item) return app.insertAdjacentHTML('beforeend', status('Ese producto no existe. Vuelve al panel y elige otro.', 'err'));
+        const { data: item, error: ierr } = await sb.from(kind === 'pack' ? 'packs' : 'courses').select('*').eq('slug', slug.trim()).maybeSingle();
+        if (!item) return app.insertAdjacentHTML('beforeend', status('Ese producto no existe. Vuelve al panel y elige otro. (código: ' + kind + ' / ' + (slug || 'vacío') + (ierr ? ' / ' + ierr.message : '') + ')', 'err'));
         app.insertAdjacentHTML('beforeend', '<div class="card narrow" style="max-width:640px"><h2>' + esc(item.title) + '</h2><p class="muted">' + esc(item.description) + '</p><div class="price"><span class="amt">' + money(item.price) + '</span><span class="per">pago único</span></div>' +
           '<button class="btn gold" id="crear" type="button">Generar mi pedido</button><div id="msg" class="form-status" role="status"></div>' +
           '<div id="pago" hidden><div class="pago"><b>Total a pagar: <span id="monto"></span></b> <span id="dto" class="badge free" hidden>20% de descuento aplicado</span>' +

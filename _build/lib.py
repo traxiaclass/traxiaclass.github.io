@@ -89,7 +89,7 @@ def shell(path, title, desc, body, area='', robots=''):
 <div><strong>Legal y ayuda</strong><a href="/legal/terminos/">Términos y condiciones</a><a href="/legal/privacidad/">Política de privacidad</a><a href="/legal/reclamos/">Reclamos y sugerencias</a></div>
 </div><div class="footer-bottom"><span>© <span data-year></span> Trax IA Class · Titular: Eliot Brayan Ttito Carrion</span><span>Perú</span></div></div></footer>
 <div class="progress" aria-hidden="true"></div><a class="wa-float" data-wa="Hola, quiero información sobre Trax IA Class" href="/contacto/" aria-label="Escribir por WhatsApp">WhatsApp</a>
-%(search)s<script src="/assets/config.js"></script><script src="/assets/search-index.js"></script><script src="/assets/app.js"></script></body></html>''' % dict(
+%(search)s<script src="/assets/config.js"></script><script src="/assets/asistente.js" defer></script><script src="/assets/search-index.js"></script><script src="/assets/app.js"></script></body></html>''' % dict(
         full=full, desc=escape(desc, quote=True), robots=meta_robots, nav=nav, sub=sub, body=body, mega=mega, topbar=topbar, search=search)
     return to_rel(html, path)
 
