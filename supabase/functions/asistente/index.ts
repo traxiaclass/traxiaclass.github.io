@@ -52,8 +52,10 @@ Deno.serve(async (req) => {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0] ?? 'x';
   if (limited(ip)) return json({ reply: 'Vas muy rápido 🙂 Espera un minuto y seguimos.' });
 
+  let dbg = false;
   try {
-    const { messages, logged, page } = await req.json();
+    const { messages, logged, page, debug } = await req.json();
+    dbg = !!debug;
     const hist = (Array.isArray(messages) ? messages : []).slice(-10).map((m: any) => ({
       role: m.role === 'assistant' ? 'model' : 'user',
       parts: [{ text: String(m.text ?? '').slice(0, 800) }],
@@ -61,22 +63,30 @@ Deno.serve(async (req) => {
     if (!hist.length || hist[hist.length - 1].role !== 'user') return json({ error: 'mensaje vacío' }, 400);
 
     const system = REGLAS + `\n\nCONTEXTO: el visitante ${logged ? 'YA tiene sesión iniciada' : 'NO ha iniciado sesión'}. Página actual: ${String(page ?? '/').slice(0, 120)}.\nWhatsApp de contacto: +51 938 703 934.\n\n` + await catalogo();
-    const model = Deno.env.get('GEMINI_MODEL') ?? 'gemini-flash-latest';
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': Deno.env.get('GEMINI_API_KEY')! },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents: hist,
-        generationConfig: { temperature: 0.6, maxOutputTokens: 500 },
-      }),
-    });
-    const d = await r.json();
-    if (!r.ok) { console.error('gemini', JSON.stringify(d).slice(0, 400)); return json({ reply: 'Ahora mismo no puedo responder. Escríbenos por WhatsApp y te ayudamos enseguida.' }); }
+    const wanted = Deno.env.get('GEMINI_MODEL');
+    const models = [...new Set([wanted, 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'].filter(Boolean))] as string[];
+    let d: any = null, ok = false, info = '';
+    for (const model of models) {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': Deno.env.get('GEMINI_API_KEY') ?? '' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: hist,
+          generationConfig: { temperature: 0.6, maxOutputTokens: 500 },
+        }),
+      });
+      d = await r.json().catch(() => ({}));
+      if (r.ok) { ok = true; break; }
+      info = `${model} -> ${r.status} ${d?.error?.message ?? ''}`.slice(0, 220);
+      console.error('gemini', info);
+      if (r.status !== 404 && r.status !== 429 && r.status !== 503) break; // clave inválida u otro error: no sigas probando
+    }
+    if (!ok) return json({ reply: 'Ahora mismo no puedo responder. Escríbenos por WhatsApp y te ayudamos enseguida.', debug: debug ? info : undefined });
     const text = d?.candidates?.[0]?.content?.parts?.map((p: any) => p.text).join('') ?? '';
     return json({ reply: text || 'No te entendí bien, ¿me lo repites con otras palabras?' });
   } catch (e) {
     console.error(e);
-    return json({ reply: 'Tuve un problema técnico. Escríbenos por WhatsApp y te ayudamos.' });
+    return json({ reply: 'Tuve un problema técnico. Escríbenos por WhatsApp y te ayudamos.', debug: dbg ? String(e).slice(0, 200) : undefined });
   }
 });

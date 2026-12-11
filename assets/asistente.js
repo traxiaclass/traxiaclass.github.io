@@ -12,15 +12,15 @@
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(msgs.slice(-20))); } catch (e) {} };
 
   const css = document.createElement('style');
-  css.textContent = '#tx-b{position:fixed;right:14px;bottom:14px;z-index:9999;width:76px;height:84px;border:0;padding:0;cursor:pointer;background:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));animation:txf 3.2s ease-in-out infinite}#tx-b:hover{transform:scale(1.07)}' +
+  css.textContent = '#tx-b{position:fixed;right:14px;bottom:78px;z-index:9999;width:76px;height:84px;border:0;padding:0;cursor:pointer;background:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));animation:txf 3.2s ease-in-out infinite}#tx-b:hover{transform:scale(1.07)}' +
     '@keyframes txf{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes txp{0%{opacity:0;transform:translateY(8px) scale(.95)}100%{opacity:1;transform:none}}@keyframes txe{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}#tx-b .eye{transform-box:fill-box;transform-origin:center;animation:txe 4s infinite}' +
-    '@media (prefers-reduced-motion:reduce){#tx-b,#tx-b .eye,#tx-t{animation:none!important}}' +
-    '#tx-t{position:fixed;right:14px;bottom:106px;z-index:9998;max-width:min(260px,calc(100vw - 40px));display:none;background:#fff;color:#1a1735;border-radius:14px 14px 4px 14px;padding:10px 28px 10px 12px;font:13.5px/1.4 system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.4);cursor:pointer;animation:txp .35s ease}#tx-t.on{display:block}#tx-t a{color:#5b2bd9;font-weight:700}#tx-tx{position:absolute;top:4px;right:6px;background:none;border:0;color:#777;font-size:16px;cursor:pointer;line-height:1}' +
-    '#tx-w{position:fixed;right:16px;bottom:108px;z-index:9999;width:min(360px,calc(100vw - 32px));height:min(520px,calc(100vh - 130px));display:none;flex-direction:column;background:#100e2e;color:#f2f0ff;border:1px solid #3a3670;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.55);overflow:hidden;font:14px/1.45 system-ui,sans-serif}' +
-    '#tx-w.on{display:flex}#tx-h{padding:12px 14px;background:#1b1845;font-weight:600;display:flex;justify-content:space-between}#tx-h button{background:none;border:0;color:inherit;font-size:18px;cursor:pointer}' +
-    '#tx-m{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.tx-u,.tx-a{max-width:86%;padding:8px 11px;border-radius:12px;word-wrap:break-word}.tx-u{align-self:flex-end;background:#f5c542;color:#1a1400}.tx-a{align-self:flex-start;background:#23205a}.tx-a a{color:#f5c542}' +
+    'body:has(.buy-dock) #tx-b{bottom:138px}body:has(.buy-dock) #tx-t{bottom:226px}body:has(.buy-dock) #tx-w{bottom:228px}@media (max-width:620px){#tx-b{bottom:66px}}@media (prefers-reduced-motion:reduce){#tx-b,#tx-b .eye,#tx-t{animation:none!important}}' +
+    '#tx-t{position:fixed;right:14px;bottom:166px;z-index:9998;max-width:min(260px,calc(100vw - 40px));display:none;background:#fff;color:#1a1735;border-radius:14px 14px 4px 14px;padding:10px 28px 10px 12px;font:13.5px/1.4 system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.4);cursor:pointer;animation:txp .35s ease}#tx-t.on{display:block}#tx-t a{color:#5b2bd9;font-weight:700}#tx-tx{position:absolute;top:4px;right:6px;background:none;border:0;color:#777;font-size:16px;cursor:pointer;line-height:1}' +
+    '#tx-w{position:fixed;right:16px;bottom:168px;z-index:9999;width:min(360px,calc(100vw - 32px));height:min(500px,calc(100vh - 190px));display:none;flex-direction:column;background:rgba(16,14,46,.80);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#f2f0ff;border:1px solid rgba(120,110,230,.45);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.55);overflow:hidden;font:14px/1.45 system-ui,sans-serif}' +
+    '#tx-w.on{display:flex}#tx-h{padding:12px 14px;background:rgba(27,24,69,.65);font-weight:600;display:flex;justify-content:space-between}#tx-h button{background:none;border:0;color:inherit;font-size:18px;cursor:pointer}' +
+    '#tx-m{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.tx-u,.tx-a{max-width:86%;padding:8px 11px;border-radius:12px;word-wrap:break-word}.tx-u{align-self:flex-end;background:#f5c542;color:#1a1400}.tx-a{align-self:flex-start;background:rgba(48,43,120,.72)}.tx-a a{color:#f5c542}' +
     '#tx-q{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}#tx-q button{background:#23205a;color:#f2f0ff;border:1px solid #3a3670;border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}' +
-    '#tx-f{display:flex;gap:6px;padding:10px;border-top:1px solid #2b2860}#tx-i{flex:1;background:#0a0922;color:#f2f0ff;border:1px solid #3a3670;border-radius:10px;padding:9px;font-size:14px}#tx-s{background:#f5c542;color:#1a1400;border:0;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer}';
+    '#tx-f{display:flex;gap:6px;padding:10px;border-top:1px solid #2b2860}#tx-i{flex:1;background:rgba(10,9,34,.7);color:#f2f0ff;border:1px solid #3a3670;border-radius:10px;padding:9px;font-size:14px}#tx-s{background:#f5c542;color:#1a1400;border:0;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer}';
   document.head.appendChild(css);
 
   const root = document.createElement('div');
@@ -57,9 +57,9 @@
     const wait = add('assistant', '…');
     try {
       const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: cfg.anonKey },
-        body: JSON.stringify({ messages: msgs.slice(-10), logged: logged(), page: location.pathname }) });
+        body: JSON.stringify({ messages: msgs.slice(-10), logged: logged(), page: location.pathname, debug: /asistente_debug=1/.test(location.search) }) });
       const d = await r.json();
-      const reply = d.reply || 'No pude responder ahora. Escríbenos por WhatsApp.';
+      const reply = (d.reply || 'No pude responder ahora. Escríbenos por WhatsApp.') + (d.debug ? '\n\n[diagnóstico: ' + d.debug + ']' : '');
       wait.innerHTML = fmt(reply); msgs.push({ role: 'assistant', text: reply });
     } catch (e) { wait.innerHTML = fmt('No pude conectarme. Escríbenos por WhatsApp: https://wa.me/' + (T.whatsapp || '')); }
     save(); busy = false; box.scrollTop = box.scrollHeight;
