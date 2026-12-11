@@ -56,6 +56,8 @@
 
       async panel() {
         const u = await user(true); if (!u) return; bar(u);
+        if (qs('pago') === 'ok') app.insertAdjacentHTML('beforeend', status('¡Pago recibido! Tu curso se activa en unos segundos; si no aparece, recarga la página.'));
+        if (qs('pago') === 'pendiente') app.insertAdjacentHTML('beforeend', status('Tu pago está pendiente. Cuando Mercado Pago lo confirme, tu curso se activará solo.'));
         const [{ data: courses }, { data: packs }, { data: enr }, { data: items }, { data: peds }] = await Promise.all([
           sb.from('courses').select('*').order('position'), sb.from('packs').select('*').order('price'),
           sb.from('enrollments').select('course_id').eq('user_id', u.id), sb.from('pack_items').select('*'),
@@ -84,31 +86,39 @@
 
       async comprar() {
         const u = await user(true); if (!u) return; bar(u);
-        const kind = qs('t') === 'pack' ? 'pack' : 'course', slug = qs('s') || '';
-        const { data: item, error: ierr } = await sb.from(kind === 'pack' ? 'packs' : 'courses').select('*').eq('slug', slug.trim()).maybeSingle();
+        const kind = qs('t') === 'pack' ? 'pack' : 'course', slug = (qs('s') || '').trim();
+        const { data: item, error: ierr } = await sb.from(kind === 'pack' ? 'packs' : 'courses').select('*').eq('slug', slug).maybeSingle();
         if (!item) return app.insertAdjacentHTML('beforeend', status('Ese producto no existe. Vuelve al panel y elige otro. (código: ' + kind + ' / ' + (slug || 'vacío') + (ierr ? ' / ' + ierr.message : '') + ')', 'err'));
-        app.insertAdjacentHTML('beforeend', '<div class="card narrow" style="max-width:640px"><h2>' + esc(item.title) + '</h2><p class="muted">' + esc(item.description) + '</p><div class="price"><span class="amt">' + money(item.price) + '</span><span class="per">pago único</span></div>' +
-          '<button class="btn gold" id="crear" type="button">Generar mi pedido</button><div id="msg" class="form-status" role="status"></div>' +
-          '<div id="pago" hidden><div class="pago"><b>Total a pagar: <span id="monto"></span></b> <span id="dto" class="badge free" hidden>20% de descuento aplicado</span>' +
-          '<p style="margin-top:8px">Yape: <b>' + esc(T.yape) + '</b> · Plin: <b>' + esc(T.plin || T.yape) + '</b><br>A nombre de <b>' + esc(T.titular) + '</b>.</p>' +
-          (T.mercadoPagoAuto ? '<p style="margin-top:8px">¿Prefieres tarjeta? <button class="btn gold small" id="mp" type="button">Pagar con tarjeta (se activa solo)</button><br><span class="small muted">Pago seguro con Mercado Pago. Tu curso se activa automáticamente al pagar; no necesitas subir comprobante.</span></p>' : T.mercadoPagoLink ? '<p style="margin-top:8px">¿Prefieres tarjeta? <a class="btn gold small" target="_blank" rel="noopener" href="' + esc(T.mercadoPagoLink) + '">Pagar con tarjeta (Mercado Pago)</a><br><span class="small muted">Escribe el monto exacto de arriba al abrir el link. Acepta tarjetas de Perú y de otros países.</span></p>' : '') +
-          '<p class="small muted" style="margin-top:8px">Paga el monto exacto, toma captura del comprobante (o del correo/recibo de Mercado Pago) y súbela aquí. Se revisa y tu acceso se activa en tu cuenta.</p></div>' +
-          '<div class="field"><label for="foto">Captura del comprobante (imagen o PDF, máximo 5 MB)</label><input id="foto" type="file" accept="image/*,application/pdf"></div>' +
-          '<button class="btn gold" id="subir" type="button">Enviar comprobante</button> <a class="link" href="' + esc(wa('Hola, necesito ayuda con mi pago de ' + item.title)) + '">¿Problemas? Escríbenos</a></div></div>');
-        let order = null;
-        document.getElementById('crear').onclick = async (ev) => {
-          ev.target.disabled = true;
-          const { data, error } = await sb.rpc('create_order', { p_kind: kind, p_slug: slug });
-          if (error) { ev.target.disabled = false; return say(error.message, 'err'); }
-          order = data; ev.target.hidden = true; document.getElementById('pago').hidden = false;
-          document.getElementById('monto').textContent = money(order.amount); document.getElementById('dto').hidden = !order.discount_applied;
-          if (order.status === 'comprobante_enviado') say('Ya enviaste un comprobante y está en revisión. Si te equivocaste, puedes enviar otro.');
-        };
+        if (Number(item.price) === 0 && kind === 'course') {   // curso gratis: se activa sin pagar
+          const { error } = await sb.rpc('enroll_free', { p_slug: slug });
+          return error ? app.insertAdjacentHTML('beforeend', status('No se pudo activar el curso: ' + error.message, 'err')) : go('curso/?c=' + slug);
+        }
+        app.insertAdjacentHTML('beforeend', '<div class="checkout"><h2>' + esc(item.title) + '</h2><p class="muted">' + esc(item.description) + '</p><div id="msg" class="form-status" role="status">Preparando tu pedido…</div><div id="pago"></div></div>');
+        const { data: order, error: oerr } = await sb.rpc('create_order', { p_kind: kind, p_slug: slug });
+        if (oerr || !order) return say('No se pudo crear tu pedido: ' + (oerr ? oerr.message : 'intenta de nuevo') + '. También puedes escribirnos por WhatsApp.', 'err');
+        say('');
+        const yapeNum = esc(T.yape), plinNum = esc(T.plin || T.yape), qr = esc(root + (T.yapeQr || 'assets/yape-qr.png'));
+        const tarjeta = T.mercadoPagoAuto
+          ? '<button class="btn gold block" id="mp" type="button">Pagar con tarjeta</button><p class="small muted" style="margin-top:10px">Visa, Mastercard, American Express y otras, nacionales o extranjeras. Pago seguro con Mercado Pago. <b>Tu curso se activa solo</b> al pagar: no necesitas subir nada.</p>'
+          : (T.mercadoPagoLink ? '<a class="btn gold block" target="_blank" rel="noopener" href="' + esc(safeUrl(T.mercadoPagoLink)) + '">Pagar con tarjeta (Mercado Pago)</a><p class="small muted" style="margin-top:10px">En el link escribe el monto exacto <b>' + money(order.amount) + '</b>. Después sube la captura del pago abajo y activamos tu acceso.</p>'
+            : '<p class="muted">Pago con tarjeta próximamente. Mientras tanto usa Yape o Plin.</p>');
+        document.getElementById('pago').innerHTML =
+          '<div class="pago"><b style="font-size:1.25rem">Total a pagar: ' + money(order.amount) + '</b> ' + (order.discount_applied ? '<span class="badge free">20% de descuento aplicado</span>' : '') + '</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px">' +
+            '<div class="card"><span class="badge paid">Perú · Yape / Plin</span><h3 style="margin:10px 0 6px">Escanea el QR o yapea</h3>' +
+              '<img src="' + qr + '" alt="QR de Yape" width="190" height="190" style="display:block;margin:10px auto;border-radius:12px;background:#fff;max-width:100%;height:auto" onerror="this.remove()">' +
+              '<p style="text-align:center">Yape: <b>' + yapeNum + '</b><br>Plin: <b>' + plinNum + '</b><br><span class="small muted">A nombre de ' + esc(T.titular) + '</span></p>' +
+              '<p class="small muted">Paga el monto exacto y sube la captura abajo.</p></div>' +
+            '<div class="card"><span class="badge paid">Internacional · Tarjeta</span><h3 style="margin:10px 0 6px">Paga con tarjeta</h3>' + tarjeta + '</div>' +
+          '</div>' +
+          '<div class="card" style="margin-top:16px"><h3>¿Pagaste con Yape o Plin? Sube tu comprobante</h3><div class="field"><label for="foto">Captura del pago (imagen o PDF, máximo 5 MB)</label><input id="foto" type="file" accept="image/*,application/pdf"></div>' +
+            '<button class="btn gold" id="subir" type="button">Enviar comprobante</button> <a class="link" href="' + esc(wa('Hola, necesito ayuda con mi pago de ' + item.title)) + '">¿Problemas? Escríbenos</a></div>';
+        if (order.status === 'comprobante_enviado') say('Ya enviaste un comprobante y está en revisión. Si te equivocaste, puedes enviar otro.');
         const mp = document.getElementById('mp');
         if (mp) mp.onclick = async () => {
-          mp.disabled = true;
+          mp.disabled = true; mp.textContent = 'Abriendo pago seguro…';
           const { data, error } = await sb.functions.invoke('mp-crear-pago', { body: { order_id: order.id } });
-          if (error || !data || !data.url) { mp.disabled = false; return say('No se pudo abrir el pago con tarjeta. Intenta de nuevo o paga con Yape/Plin.', 'err'); }
+          if (error || !data || !data.url) { mp.disabled = false; mp.textContent = 'Pagar con tarjeta'; return say('No se pudo abrir el pago con tarjeta. Intenta de nuevo o paga con Yape/Plin.', 'err'); }
           location.href = data.url;
         };
         document.getElementById('subir').onclick = async (ev) => {
@@ -119,7 +129,8 @@
           const up = await sb.storage.from('vouchers').upload(path, f, { upsert: false });
           if (up.error) { ev.target.disabled = false; return say('No se pudo subir: ' + up.error.message, 'err'); }
           const { error } = await sb.rpc('submit_voucher', { p_order: order.id, p_path: path });
-          error ? say(error.message, 'err') : say('Comprobante enviado. Te avisaremos por correo cuando se active tu curso.');
+          if (error) { ev.target.disabled = false; return say(error.message, 'err'); }
+          say('Comprobante enviado. Revisamos tu pago y activamos tu curso; te avisamos por correo.');
         };
       },
 
@@ -139,7 +150,7 @@
         if (isAdm !== true) return app.insertAdjacentHTML('beforeend', status('Esta página es solo para administradores.', 'err'));
         app.insertAdjacentHTML('beforeend', '<div id="msg" class="form-status" role="status"></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Alumno</th><th>Producto</th><th>Monto</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="b"></tbody></table></div>');
         const load = async () => {
-          const { data, error } = await sb.from('orders').select('*, profiles(email,full_name,whatsapp), courses(title), packs(title)').in('status', ['pendiente', 'comprobante_enviado']).order('created_at', { ascending: false });
+          const { data, error } = await sb.from('orders').select('*, profiles(email,full_name,whatsapp), courses(title), packs(title)').in('status', ['comprobante_enviado']).order('created_at', { ascending: false });
           if (error) return say(error.message, 'err');
           const rows = [];
           for (const o of data) {
@@ -148,7 +159,7 @@
             const s = ST[o.status] || [o.status, ''];
             rows.push('<tr><td>' + new Date(o.created_at).toLocaleString('es-PE') + '</td><td>' + esc(o.profiles && o.profiles.full_name) + '<br>' + esc(o.profiles && o.profiles.email) + '<br>' + esc(o.profiles && o.profiles.whatsapp) + '</td><td>' + esc((o.courses && o.courses.title) || (o.packs && o.packs.title)) + '</td><td>' + money(o.amount) + (o.discount_applied ? '<br><small>con 20% dto</small>' : '') + '</td><td><b class="' + s[1] + '">' + s[0] + '</b><br>' + link + '</td><td><button class="btn gold small" data-a="approve_order" data-id="' + o.id + '" type="button">Aprobar</button> <button class="btn ghost small" data-a="reject_order" data-id="' + o.id + '" type="button">Rechazar</button></td></tr>');
           }
-          document.getElementById('b').innerHTML = rows.join('') || '<tr><td colspan="6">No hay pedidos pendientes.</td></tr>';
+          document.getElementById('b').innerHTML = rows.join('') || '<tr><td colspan="6">No hay comprobantes por revisar.</td></tr>';
         };
         await load();
         app.addEventListener('click', async (e) => {

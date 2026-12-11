@@ -1,4 +1,5 @@
 from lib import *
+from pages_cuenta import CATALOGO, LINEAS
 
 AC = '/academia/'
 
@@ -23,10 +24,22 @@ def pack_section(current=''):
            '<div class="price"><span class="amt" data-price="pack">S/ 135</span><span class="per">pago único · ahorras <b data-ahorro>S/ 33</b></span></div>'
            + ticks(['Programa: Genera videos con IA (8 módulos + 2 extras)', 'Curso: Crea páginas web con IA (8 módulos)', 'Plantillas, notebook y consultas por WhatsApp en ambos'])
            + checkout_btn('Quiero el pack', 'pack', 'Hola, quiero el Pack: video + páginas web', interes='pack')
-           + '<p class="small muted" data-manual>Creas tu cuenta, pagas con Yape o Plin y subes tu comprobante. El acceso se activa al confirmar.</p>'
+           + '<p class="small muted" data-manual>Entras con Google, eliges Yape/QR o tarjeta y listo. Con tarjeta el acceso se activa solo.</p>'
            '<p class="small muted hide" data-auto>Pago seguro en la plataforma de pago. Recibes el acceso al confirmar.</p></div>')
     return split(head('Pack', 'Suma %s y paga menos.' % otro, 'Quien crea videos y páginas web con IA puede ofrecer más cosas a la vez. Con el pack pagas una sola vez y ahorras frente a comprarlos por separado.'),
                  box, id_='pack', alt=True)
+
+
+def espec_grid():
+    """Cursos especializados (y tronco común) en tarjetas compactas; llevan al temario y la comparación de cada uno."""
+    out = ''
+    for key, name, sub in LINEAS:
+        cs = [c for c in CATALOGO if c[1] == key and c[0] not in ('video-ia', 'web-ia')]
+        if not cs: continue
+        out += '<h3 class="line-h">%s <span class="muted small">· %s</span></h3><div class="grid-3">' % (name, sub)
+        out += ''.join('<a class="card minic" href="/academia/especializados/#%s"><b>%s</b><span class="muted small">%s</span><span class="price"><span class="amt" style="font-size:1.4rem">S/ %d</span> <small>pago único</small></span><span class="link">Ver temario y precio →</span></a>' % (c[0], c[2], c[3], c[4]) for c in cs)
+        out += '</div>'
+    return out
 
 
 # ============================================================ HUB DE LA ACADEMIA
@@ -50,6 +63,10 @@ def hub():
                      + '<div class="grid-2">' + video_track + web_track + '</div>'
                      '<p class="note gold" style="margin-top:22px"><strong>¿Las dos?</strong> El pack de video + páginas web cuesta <b data-price="pack">S/ 135</b> en pago único. <a class="link" href="/academia/precios/#pack">Ver el pack →</a></p>', 'etapa2', alt=True)
 
+    espec = section(head('Etapa 3 · Cursos especializados', 'Un curso por proyecto, incluido el tronco común.',
+                         'Cada uno tiene su temario, lo que obtienes y cuánto cuesta en el mercado frente a lo que pagas aquí. Pago único; si ya compraste uno, el siguiente tiene 20% de descuento.')
+                    + espec_grid() + '<p style="margin-top:24px"><a class="btn gold" href="/academia/especializados/">Ver todos los cursos especializados</a></p>', 'especializados')
+
     guia = section(head('¿No sabes cuál elegir?', 'Una guía rápida.') + '<div class="grid-4">'
                    '<div class="card"><h3>Si recién empiezas</h3><p>Ve a la masterclass gratuita. En una hora tendrás una base sólida y ejemplos reales.</p><a class="link push" href="/academia/masterclass/">Ir a la masterclass →</a></div>'
                    '<div class="card"><h3>Si ya usas IA y quieres practicar</h3><p>El minicurso te da herramientas y plantillas para aplicar de inmediato en tu trabajo o negocio.</p><a class="link push" href="/academia/minicurso/">Ir al minicurso →</a></div>'
@@ -64,7 +81,7 @@ def hub():
           page_hero(ac_crumbs(('', 'Tu ruta')), 'Academia', 'Una ruta clara para aprender IA y crear con ella.',
                     'Primero lo gratuito, para entender y practicar. Después eliges una especialidad: producir videos o crear páginas web.',
                     '<div class="actions"><a class="btn" href="/academia/masterclass/">Empezar con la masterclass</a><a class="btn gold" href="/academia/precios/">Ver programas y precios</a></div>', orb=True)
-          + etapa1 + etapa2 + guia + servicios, 'academia')
+          + etapa1 + etapa2 + espec + guia + servicios, 'academia')
 
 
 # ============================================================ MASTERCLASS (landing gratis)
@@ -178,10 +195,10 @@ def programa_video():
               '<div class="seg" role="group" aria-label="Moneda"><button type="button" data-cur="PEN" aria-pressed="true">Perú · S/</button><button type="button" data-cur="USD" aria-pressed="false">Internacional · US$</button></div>'
               + ticks(['8 módulos con clases paso a paso', 'Notebook de trabajo y guía de uso', 'Plantillas de guion, personajes, prompts y checklist',
                        'Extras: Flow como herramienta independiente y videos de producto en lote', 'Acceso privado a las clases, para verlas cuando quieras', 'Consultas por WhatsApp durante el programa'])
-              + '<div data-cur-only="PEN"><p class="small muted" style="margin-bottom:8px">Paga con</p><div class="pay"><span>Yape</span><span>Plin</span><span>Transferencia</span></div></div>'
-              '<div data-cur-only="USD" class="hide"><p class="small muted" style="margin-bottom:8px">Paga con</p><div class="pay"><span>PayPal</span><span>Pago internacional</span></div></div>'
+              + '<div data-cur-only="PEN"><p class="small muted" style="margin-bottom:8px">Paga con</p><div class="pay"><span>Yape</span><span>Plin</span><span>QR</span><span>Tarjeta (Mercado Pago)</span></div></div>'
+              '<div data-cur-only="USD" class="hide"><p class="small muted" style="margin-bottom:8px">Paga con</p><div class="pay"><span>Tarjeta internacional (Mercado Pago)</span></div></div>'
               + checkout_btn() +
-              '<p class="small muted" data-manual>Creas tu cuenta, pagas con Yape o Plin y subes tu comprobante. El acceso se activa al confirmar.</p>'
+              '<p class="small muted" data-manual>Entras con Google, eliges Yape/QR o tarjeta y listo. Con tarjeta el acceso se activa solo.</p>'
               '<p class="small muted hide" data-auto>Pago seguro en la plataforma de pago. Recibes el acceso al confirmar.</p></div>')
 
     hero = ('<section class="page-hero gold"><div class="container hero2"><div>' + ac_crumbs(('', 'Programa de video con IA')) + '<span class="badge paid">Programa estrella</span>'
@@ -261,10 +278,10 @@ def curso_web():
               '<div class="price"><span class="amt" data-price="web">S/ 69</span><span class="per">pago único</span></div>' + launch_line()
               + '<div class="seg" role="group" aria-label="Moneda"><button type="button" data-cur="PEN" aria-pressed="true">Perú · S/</button><button type="button" data-cur="USD" aria-pressed="false">Internacional · US$</button></div>'
               + ticks(['8 módulos con clases paso a paso', 'Un entregable al final de cada módulo', 'Plantillas de textos, estructura y propuesta', 'Acceso privado a las clases, para verlas cuando quieras', 'Consultas por WhatsApp durante el curso'])
-              + '<div data-cur-only="PEN"><p class="small muted" style="margin-bottom:8px">Paga con</p><div class="pay"><span>Yape</span><span>Plin</span><span>Transferencia</span></div></div>'
-              '<div data-cur-only="USD" class="hide"><p class="small muted" style="margin-bottom:8px">Paga con</p><div class="pay"><span>PayPal</span><span>Pago internacional</span></div></div>'
+              + '<div data-cur-only="PEN"><p class="small muted" style="margin-bottom:8px">Paga con</p><div class="pay"><span>Yape</span><span>Plin</span><span>QR</span><span>Tarjeta (Mercado Pago)</span></div></div>'
+              '<div data-cur-only="USD" class="hide"><p class="small muted" style="margin-bottom:8px">Paga con</p><div class="pay"><span>Tarjeta internacional (Mercado Pago)</span></div></div>'
               + checkout_btn('Reservar mi cupo', 'web', 'Hola, quiero reservar mi cupo en el Curso: Crea páginas web con IA', interes='web-curso') +
-              '<p class="small muted" data-manual>Creas tu cuenta, pagas con Yape o Plin y subes tu comprobante. El acceso se activa al confirmar.</p>'
+              '<p class="small muted" data-manual>Entras con Google, eliges Yape/QR o tarjeta y listo. Con tarjeta el acceso se activa solo.</p>'
               '<p class="small muted hide" data-auto>Pago seguro en la plataforma de pago. Recibes el acceso al confirmar.</p></div>')
     obj = split(head('Qué lograrás', 'Terminar con una página tuya, publicada y funcionando.',
                      'No es teoría: cada módulo termina en algo que puedes ver y usar. Al final tienes una página real y sabes cómo repetir el proceso para otros.')
@@ -316,14 +333,15 @@ def precios():
             ('Extras: Flow y videos de producto en lote', '—', 'Incluido', '—'),
             ('8 módulos de páginas web con IA', '—', '—', 'Incluido'), ('Plantillas de textos, estructura y propuesta', '—', '—', 'Incluido'), ('Cómo ofrecer páginas a marcas nuevas', '—', '—', 'Incluido'),
             ('Acceso privado a las clases', '—', 'Incluido', 'Incluido'), ('Consultas por WhatsApp', '—', 'Incluido', 'Incluido')]) + '</tbody></table></div>')
-    pagos = ('<div class="grid-2"><div class="card"><h3>Desde Perú</h3><p>Pagas en soles con el medio que prefieras.</p><div class="pay" style="margin-top:6px"><span>Yape</span><span>Plin</span><span>Transferencia bancaria</span></div></div>'
-             '<div class="card"><h3>Desde el extranjero</h3><p>Pagas en dólares con un medio de pago internacional.</p><div class="pay" style="margin-top:6px"><span>PayPal</span><span>Tarjeta vía PayPal</span></div></div></div>'
+    pagos = ('<div class="grid-2"><div class="card"><h3>Desde Perú</h3><p>Pagas en soles con el medio que prefieras.</p><div class="pay" style="margin-top:6px"><span>Yape</span><span>Plin</span><span>QR de Yape</span><span>Tarjeta (Mercado Pago)</span></div></div>'
+             '<div class="card"><h3>Desde el extranjero</h3><p>Pagas en dólares con un medio de pago internacional.</p><div class="pay" style="margin-top:6px"><span>Tarjeta internacional (Mercado Pago)</span></div></div></div>'
              '<div class="note" style="margin-top:18px"><strong>Importante:</strong> los datos de pago solo se envían por nuestro WhatsApp oficial al confirmar tu reserva. No pagues a cuentas que no te haya enviado Trax IA Class por ese canal.</div>')
     body = (page_hero(ac_crumbs(('', 'Precios y pagos')), 'Precios y pagos', 'Empieza gratis. Paga solo si quieres ir más lejos.',
                       'Lo introductorio no cuesta nada. El programa de video y el curso de web son de pago único, sin suscripciones. ¿Buscas precios de videos o webs por encargo? Están en <a class="link" href="/servicios/">Servicios</a>.',
                       '<div style="margin-top:22px"><div class="seg" role="group" aria-label="Moneda"><button type="button" data-cur="PEN" aria-pressed="true">Perú · S/</button><button type="button" data-cur="USD" aria-pressed="false">Internacional · US$</button></div></div>')
             + section('<div class="grid-3">' + gratis + prog + web + '</div><p class="launch hide" data-launch style="margin-top:16px"></p>')
             + pack_section()
+            + section(head('Cursos especializados', 'Un curso por proyecto: elige solo lo que necesitas.', 'Incluye el tronco común de video, con temario y comparación de precios en cada uno.') + espec_grid(), alt=True)
             + section(head('Comparativa', 'Qué incluye cada nivel.') + comp, alt=True)
             + split(head('Formas de pago', 'Pagos locales e internacionales.', 'Mostramos el precio en soles o en dólares según tu ubicación; puedes cambiarlo arriba.'), pagos)
             + split(head('Preguntas', 'Sobre precios y pagos.'), faq([

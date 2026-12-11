@@ -22,6 +22,7 @@ function doPost(e) {
     if (ev.table !== 'orders') return out({ ok: true });
     const r = ev.record, old = ev.old_record || {};
     if (ev.type === 'UPDATE' && r.status === old.status) return out({ ok: true });
+    if (r.status === 'pendiente') return out({ ok: true }); // pedido recién creado, aún sin pago: no avisar
     const u = sbGet('profiles?id=eq.' + r.user_id + '&select=email,full_name');
     const t = r.course_id ? sbGet('courses?id=eq.' + r.course_id + '&select=title').title
                           : sbGet('packs?id=eq.' + r.pack_id + '&select=title').title;

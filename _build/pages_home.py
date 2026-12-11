@@ -1,4 +1,5 @@
 from lib import *
+from pages_cuenta import CATALOGO
 
 
 def home():
@@ -86,8 +87,12 @@ def home():
                    '<div class="pbody"><h3><a class="stretch" href="/academia/precios/#pack">Pack: video + páginas web</a></h3><p class="pmeta">Los dos programas · pago único</p><p class="pprice"><span data-price="pack"></span> <small>ahorras <span data-ahorro></span></small></p></div></article>')
     row_free = row('Empieza gratis', 'Sin tarjeta. Una clase para entender la IA y cinco clases cortas para practicar.',
                    [poster('masterclass'), poster('minicurso')] + [lesson_poster(l) for l in LESSONS], '<a class="link" href="/academia/clases/?tema=gratis">Ver todo →</a>')
-    row_paid = row('Programas para crear', 'Cuando quieras producir tu propio proyecto: un video o una página web publicada.',
-                   [poster('video'), poster('web'), pack_poster], '<a class="link" href="/academia/precios/">Precios y pack →</a>')
+    TONO = {'base': ('ink', '1'), 'video': ('sun', '▶'), 'web': ('pink', 'W'), 'excel': ('mint', 'X')}
+    espec_posters = ['<article class="poster tone-%s" data-tags="%s pago"><div class="pcover"><span class="glyph" aria-hidden="true">%s</span><span class="badge paid">Especializado</span></div>'
+                     '<div class="pbody"><h3><a class="stretch" href="/academia/especializados/#%s">%s</a></h3><p class="pmeta">Pago único</p><p class="pprice">S/ %d</p></div></article>'
+                     % (TONO[c[1]][0], c[1] if c[1] != 'base' else 'video', TONO[c[1]][1], c[0], c[2], c[4]) for c in CATALOGO if c[0] not in ('video-ia', 'web-ia')]
+    row_paid = row('Programas para crear', 'Un video, una página web o un curso especializado por proyecto, incluido el tronco común.',
+                   [poster('video'), poster('web'), pack_poster] + espec_posters, '<a class="link" href="/academia/especializados/">Todos los cursos →</a>')
     como = section(head('Cómo funciona', 'De mirar una clase a publicar tu proyecto.', 'Un recorrido claro, con lo gratuito primero.')
                    + how_steps([('Mira la masterclass gratis', 'Una hora para entender qué puedes hacer hoy con IA y aprender a pedir bien.'),
                                 ('Practica con el minicurso', 'Cinco clases cortas con ejercicio y descargable. También gratis.'),

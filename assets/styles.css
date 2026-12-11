@@ -526,3 +526,12 @@ background:radial-gradient(340px 190px at 100% 0,rgba(182,107,255,.34),transpare
 .cuenta table{width:100%;border-collapse:collapse}.cuenta td,.cuenta th{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:.92rem;vertical-align:top}
 .cuenta .lesson{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--panel)}
 .cuenta .st-ok{color:var(--ok)}.cuenta .st-wait{color:var(--gold)}.cuenta .st-bad{color:#ff6b8f}
+
+/* ---- Cursos especializados: comparación dentro de cada tarjeta, temario y mini-tarjetas ---- */
+.card.spec{display:flex;flex-direction:column;gap:10px}.card.spec .get{color:var(--ink)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0;padding:12px;border:1px dashed var(--line2);border-radius:14px;background:var(--panel)}
+.vs span{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.vs b{display:block;font-size:1.05rem;margin:2px 0}.vs small{display:block;color:var(--muted);font-size:.74rem;line-height:1.3}.vs .us b{color:var(--gold)}
+@media (max-width:480px){.vs{grid-template-columns:1fr}}
+.tem{border:1px solid var(--line);border-radius:12px;padding:8px 12px}.tem summary{cursor:pointer;font-weight:600}.tem ol{margin:10px 0 2px 18px;display:grid;gap:4px;color:var(--muted)}
+.line-h{margin:28px 0 12px}.card.minic{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}.card.minic:hover{border-color:var(--line2)}
+.checkout h2{margin-bottom:6px}.checkout .pago{margin-top:12px}

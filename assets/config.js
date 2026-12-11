@@ -12,6 +12,7 @@ window.TRAX = {
   precioPen: 149,
   precioUsd: 40,
   yape: '938703934',
+  yapeQr: 'assets/yape-qr.png',   // sube tu QR de Yape (imagen) con ese nombre a la carpeta assets
   tarjetaUrl: '',
   cuenta: '',
   email: 'ttitocarrioneliotbrayan@gmail.com',
@@ -81,7 +82,7 @@ window.TRAX = {
   videos: {
     masterclass: '',      // Masterclass gratuita (45–60 min)
     minicurso: '',        // Lista de reproducción PÚBLICA del minicurso (gratis)
-    hiperrealista: 'https://youtu.be/ehZzAcrWewo',    // Resultados: historia hiperrealista
+    hiperrealista: '',    // Resultados: historia hiperrealista
     storytelling: 'https://youtu.be/LA0decE5z1s',     // Resultados: storytelling
     anime: 'https://www.youtube.com/watch?v=KD8500yL7Go&t=248s',            // Resultados: anime 2D
     otro: 'https://www.youtube.com/watch?v=sSZS1EICj-I&t=15s'              // Resultados: otro estilo

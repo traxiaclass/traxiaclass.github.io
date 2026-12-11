@@ -52,7 +52,7 @@ def shell(path, title, desc, body, area='', robots=''):
     nav += '<a class="m-only" href="/academia/precios/">Programas y precios</a><a class="m-only" href="/cuenta/">Acceso alumnos</a><a class="m-only" href="/academia/masterclass/">Empieza gratis</a>'
     mega = ('<div class="mega" id="mega" hidden><div class="container mega-grid"><div><strong>Explora por tema</strong>' + ''.join('<a href="/academia/clases/?tema=%s">%s</a>' % t for t in TOPICS) + '</div>'
             '<div><strong>Para empezar · gratis</strong><a href="/academia/masterclass/">Masterclass: IA desde cero</a><a href="/academia/minicurso/">Minicurso de 5 clases</a><a href="/academia/masterclass/#guia">Guía de prompts</a></div>'
-            '<div><strong>Programas · para crear</strong><a href="/academia/video-ia/">Genera videos con IA <em data-price="programa"></em></a><a href="/academia/web-ia/">Crea páginas web con IA <em data-price="web"></em></a><a href="/academia/precios/#pack">Pack de los dos <em data-price="pack"></em></a><a href="/academia/especializados/">Cursos especializados</a></div>'
+            '<div><strong>Programas · para crear</strong><a href="/academia/video-ia/">Genera videos con IA <em data-price="programa"></em></a><a href="/academia/web-ia/">Crea páginas web con IA <em data-price="web"></em></a><a href="/academia/precios/#pack">Pack de los dos <em data-price="pack"></em></a><a href="/academia/especializados/">Cursos especializados y tronco común</a></div>'
             '<a class="mega-cta" href="/academia/clases/"><img class="mega-orb" src="/assets/esfera.webp" width="150" height="145" alt="" loading="lazy"><b>Ver todo el catálogo</b><span>Filtra por tema, nivel y precio →</span></a></div></div>')
     topbar = ('<div class="topbar" data-topbar hidden><p>Primeros alumnos: video <b data-price="programa"></b> · web <b data-price="web"></b> · pack <b data-price="pack"></b> <a href="/academia/precios/">Ver programas →</a></p>'
               '<button type="button" aria-label="Cerrar aviso">×</button></div>')
@@ -94,7 +94,12 @@ def shell(path, title, desc, body, area='', robots=''):
     return to_rel(html, path)
 
 
+DIRECTO = {'academia/video-ia/index.html': 'video-ia', 'academia/web-ia/index.html': 'web-ia'}
+
+
 def write(path, title, desc, body, area='', robots=''):
+    if path in DIRECTO:   # los botones "Reservar mi cupo" llevan directo al pago, sin bajar a otra sección
+        body = body.replace('href="#precio">Reservar mi cupo', 'href="/cuenta/comprar/?t=course&amp;s=%s">Reservar mi cupo' % DIRECTO[path])
     f = OUT / path
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(shell(path, title, desc, body, area, robots), encoding='utf-8')

@@ -232,10 +232,11 @@ on conflict do nothing;
 -- ---------- PERMISOS DE LA API (obligatorio en proyectos nuevos de Supabase) ----------
 -- Sin esto aparece "permission denied for table ...". La seguridad real sigue siendo RLS (policies de arriba).
 grant usage on schema public to anon, authenticated;
-grant select on courses, packs, pack_items to anon, authenticated;
-grant select on lessons to anon, authenticated;
-grant select, update on profiles to authenticated;
-grant select on orders, enrollments to authenticated;
+grant select on courses, packs, pack_items, lessons to anon, authenticated;
+grant select on profiles, orders, enrollments to authenticated;
+-- IMPORTANTE: el alumno solo puede editar su nombre y whatsapp; NUNCA is_admin (así nadie se hace admin solo).
+revoke update on profiles from authenticated;
+grant update (full_name, whatsapp) on profiles to authenticated;
 grant execute on function is_admin() to anon, authenticated;
 grant execute on function create_order(text, text) to authenticated;
 grant execute on function submit_voucher(uuid, text) to authenticated;

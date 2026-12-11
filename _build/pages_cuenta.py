@@ -2,6 +2,7 @@
 La lógica vive en assets/cuenta.js; la base de datos en supabase/schema.sql.
 CATALOGO debe coincidir con los cursos del schema.sql (mismos slugs y precios)."""
 from lib import *
+from espec import DETALLE, REF, vs_block
 
 # slug, línea, título, descripción, precio en soles
 CATALOGO = [
@@ -31,34 +32,33 @@ PAGE = {'video-ia': '/academia/video-ia/', 'web-ia': '/academia/web-ia/'}
 def card(c):
     slug, _, title, desc, price = c
     href = '/cuenta/comprar/?t=course&amp;s=%s' % slug
-    more = '<a class="link" href="%s">Ver el temario →</a>' % PAGE[slug] if slug in PAGE else ''
-    return ('<div class="card"><span class="badge paid">Pago único</span><h3>%s</h3><p>%s</p>%s<div class="price"><span class="amt">S/ %d</span></div>'
-            '<a class="btn gold push" href="%s">Comprar</a></div>') % (title, desc, more, price, href)
+    obtienes, _ref, temario = DETALLE[slug]
+    more = '<a class="link" href="%s">Ver la página del curso →</a>' % PAGE[slug] if slug in PAGE else ''
+    tem = '<details class="tem"><summary>Ver temario</summary><ol>%s</ol></details>' % ''.join('<li>%s</li>' % t for t in temario)
+    return ('<div class="card spec" id="%s"><span class="badge paid">Pago único</span><h3>%s</h3><p>%s</p><p class="get"><b>Lo que obtienes:</b> %s</p>%s%s%s'
+            '<div class="price"><span class="amt">S/ %d</span></div><a class="btn gold push" href="%s">Comprar</a></div>') % (
+            slug, title, desc, obtienes, tem, vs_block(slug, price), more, price, href)
 
 
 def especializados():
     secs = ''
     for key, name, sub in LINEAS:
         cs = [c for c in CATALOGO if c[1] == key]
-        secs += section(head(name, sub) + '<div class="grid-3">' + ''.join(card(c) for c in cs) + '</div>', alt=(key in ('video', 'excel')))
+        secs += section(head(name, sub) + '<div class="grid-2">' + ''.join(card(c) for c in cs) + '</div>', alt=(key in ('video', 'excel')))
     pk = ''
     for slug, name, desc, price, f in PACKS:
         suelto = sum(c[4] for c in CATALOGO if f(c))
         pk += ('<div class="plan%s"><span class="badge paid">Pack</span><h3>%s</h3><p class="muted">%s</p><div class="price"><span class="amt">S/ %d</span>'
                '<span class="per">suelto: S/ %d · ahorras S/ %d</span></div><a class="btn gold push" href="/cuenta/comprar/?t=pack&amp;s=%s">Quiero el pack</a></div>'
                ) % (' featured' if slug == 'pack-todo' else '', name, desc, price, suelto, suelto - price, slug)
-    rows = [('Landing page hecha por una agencia en Perú', 'S/ 800 – 4,000', 'Curso de landing: <b>S/ 49</b> y la publicas tú'),
-            ('Web pequeña con freelancer en EE. UU.', 'US$ 1,000 – 5,000', 'Curso de web con IA: <b>S/ 69</b>'),
-            ('Corto de 3 min con IA, producción documentada (equipo y reintentos)', 'US$ 750 – 5,000', 'Programa de video: <b>S/ 99</b> + tus herramientas gratuitas')]
-    tabla = ('<div class="table-wrap"><table><thead><tr><th>Lo que suele costar</th><th>Mercado</th><th>Con Trax IA Class</th></tr></thead><tbody>'
-             + ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % r for r in rows) + '</tbody></table></div>'
-             '<p class="small muted" style="margin-top:12px">Referencias de artículos de precios publicados en 2026; no son cotizaciones. Con las herramientas gratuitas '
-             'pagas el curso una sola vez y produces dentro de la cuota gratuita de cada herramienta. Si prefieres que lo hagamos por ti, mira <a class="link" href="/servicios/">Servicios</a>.</p>')
+    nota = ('<p class="small muted" style="max-width:70ch">Las referencias de "En el mercado" vienen de páginas públicas de precios de 2026 (agencias de Perú, plataformas de video con IA y academias en línea). '
+            'No son cotizaciones ni cubren exactamente lo mismo: sirven para dar una idea. Con las herramientas gratuitas pagas el curso una sola vez y produces dentro de la cuota gratuita de cada herramienta. '
+            'Si prefieres que lo hagamos por ti, mira <a class="link" href="/servicios/">Servicios</a>.</p>')
     body = (page_hero(crumbs(('/academia/', 'Academia'), ('', 'Cursos especializados')), 'Cursos especializados',
                       'Aprende sin gastar de más: tú pones el tiempo, nosotros el camino.',
                       'No hay cursos generales: eliges el proyecto que quieres crear. Cada curso se paga una sola vez y se combina con los demás en packs.')
-            + section(head('Comparación', 'Lo que pagarías en el mercado, frente a lo que pagas aquí.') + tabla)
             + secs
+            + section(nota, pad_top=False)
             + section(head('Packs', 'Cada curso extra te sale más barato.', 'Si ya compraste un curso de pago, el siguiente tiene 20% de descuento automático dentro de tu cuenta.') + '<div class="grid-3">' + pk + '</div>', alt=True)
             + section(band('¿Aún no sabes por dónde empezar?', 'La masterclass y el minicurso son gratis y no piden tarjeta.', '<a class="btn gold" href="/academia/masterclass/">Ver la masterclass gratis</a>')))
     write('academia/especializados/index.html', 'Cursos especializados', 'Cursos de video con IA, páginas web y Excel con IA, uno por proyecto. Pago único, packs con ahorro y cuenta para tus accesos.', body, 'academia')
@@ -66,7 +66,7 @@ def especializados():
 
 VISTAS = [('', 'login', 'Entra a tu cuenta', 'Crea tu cuenta o entra', 'Con tu cuenta de Google o con tu correo. Aquí ves tus cursos, pedidos y accesos.'),
           ('panel/', 'panel', 'Mis cursos', 'Tu panel', 'Tus cursos, tus pedidos y lo que te conviene después.'),
-          ('comprar/', 'comprar', 'Comprar', 'Tu pedido', 'Pago único. Pagas con Yape o Plin y subes tu comprobante.'),
+          ('comprar/', 'comprar', 'Comprar', 'Tu pedido', 'Pago único. Elige cómo pagar: Yape o QR, o tarjeta.'),
           ('curso/', 'curso', 'Curso', 'Tu curso', 'Tus clases.'),
           ('admin/', 'admin', 'Pedidos', 'Administración', 'Pedidos por revisar.')]
 

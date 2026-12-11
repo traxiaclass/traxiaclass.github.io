@@ -27,6 +27,7 @@ Deno.serve(async (req) => {
     const { data: o } = await admin.from('orders').select('*').eq('id', pay.external_reference).maybeSingle();
     if (!o) return new Response('order not found', { status: 200 });
     if (o.status === 'aprobado') return new Response('already', { status: 200 });
+    if (pay.currency_id && pay.currency_id !== 'PEN') return new Response('currency mismatch', { status: 200 });
     if (Number(pay.transaction_amount) + 0.001 < Number(o.amount))
       return new Response('amount mismatch', { status: 200 });
 
