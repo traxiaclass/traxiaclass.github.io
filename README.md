@@ -40,3 +40,11 @@ Textos en `_build/pages_*.py`. Después de editar: `python3 _build/build_pages.p
 - **Bordes laterales**: cuadrícula de puntos, regla con marcas y un pulso lento (solo en pantallas anchas; respeta "reducir movimiento").
 - **Ritmo más compacto**: menos espacio entre secciones, fondos que se funden en lugar de cortes duros, portadas más bajas.
 - Los precios de **Servicios** (US$ 40 – 80 para páginas de presencia, etc.) no se tocaron.
+
+## Novedades de la v10 (cuentas, compras y cursos especializados)
+- **Cuentas con Supabase**: `/cuenta/` (login Google/correo), `panel`, `comprar`, `curso` y `admin`, con el mismo diseño del sitio. Lógica en `assets/cuenta.js`; base de datos en `supabase/schema.sql`; pasos en `supabase/LEEME-SUPABASE.md`.
+- Los botones "Reservar mi cupo" y "Quiero el pack" ahora llevan a la compra con cuenta (pedido, Yape/Plin, comprobante). Si `config.js > supabase` está vacío, esas páginas ofrecen WhatsApp, así que el sitio sigue funcionando.
+- **Cursos especializados** (`/academia/especializados/`), con comparación de mercado y packs. La lista vive en `_build/pages_cuenta.py` y debe coincidir con `supabase/schema.sql`.
+- "Acceso alumnos" del menú ahora entra a `/cuenta/`. La página `academia/alumnos/` se conserva (Mi lista y Tu ruta).
+- `apps-script-pedidos.gs`: avisos por correo y hoja de ventas. `apps-script-leads.gs` (contactos) no se tocó.
+- Slogan en el pie de página y en la página de especializados.

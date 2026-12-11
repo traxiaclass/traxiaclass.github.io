@@ -17,7 +17,7 @@ NAV = [('academia', '/academia/', 'Academia'), ('servicios', '/servicios/', 'Ser
 
 AREA_NAV = {
     'academia': ('Academia', [
-        ('/academia/', 'Tu ruta'), ('/academia/clases/', 'Explorar'), ('/academia/masterclass/', 'Masterclass gratis'), ('/academia/minicurso/', 'Minicurso gratis'),
+        ('/academia/', 'Tu ruta'), ('/academia/clases/', 'Explorar'), ('/academia/especializados/', 'Especializados'), ('/academia/masterclass/', 'Masterclass gratis'), ('/academia/minicurso/', 'Minicurso gratis'),
         ('/academia/video-ia/', 'Programa de video'), ('/academia/web-ia/', 'Curso de web'),
         ('/academia/precios/', 'Precios y pagos'), ('/academia/alumnos/', 'Acceso alumnos')]),
     'servicios': ('Servicios', [
@@ -49,10 +49,10 @@ def to_rel(html, path):
 def shell(path, title, desc, body, area='', robots=''):
     nav = ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == area else '', n) for k, u, n in NAV)
     nav = '<a class="m-only" href="/academia/clases/">Explorar clases</a>' + nav
-    nav += '<a class="m-only" href="/academia/precios/">Programas y precios</a><a class="m-only" href="/academia/alumnos/">Acceso alumnos</a><a class="m-only" href="/academia/masterclass/">Empieza gratis</a>'
+    nav += '<a class="m-only" href="/academia/precios/">Programas y precios</a><a class="m-only" href="/cuenta/">Acceso alumnos</a><a class="m-only" href="/academia/masterclass/">Empieza gratis</a>'
     mega = ('<div class="mega" id="mega" hidden><div class="container mega-grid"><div><strong>Explora por tema</strong>' + ''.join('<a href="/academia/clases/?tema=%s">%s</a>' % t for t in TOPICS) + '</div>'
             '<div><strong>Para empezar · gratis</strong><a href="/academia/masterclass/">Masterclass: IA desde cero</a><a href="/academia/minicurso/">Minicurso de 5 clases</a><a href="/academia/masterclass/#guia">Guía de prompts</a></div>'
-            '<div><strong>Programas · para crear</strong><a href="/academia/video-ia/">Genera videos con IA <em data-price="programa"></em></a><a href="/academia/web-ia/">Crea páginas web con IA <em data-price="web"></em></a><a href="/academia/precios/#pack">Pack de los dos <em data-price="pack"></em></a></div>'
+            '<div><strong>Programas · para crear</strong><a href="/academia/video-ia/">Genera videos con IA <em data-price="programa"></em></a><a href="/academia/web-ia/">Crea páginas web con IA <em data-price="web"></em></a><a href="/academia/precios/#pack">Pack de los dos <em data-price="pack"></em></a><a href="/academia/especializados/">Cursos especializados</a></div>'
             '<a class="mega-cta" href="/academia/clases/"><img class="mega-orb" src="/assets/esfera.webp" width="150" height="145" alt="" loading="lazy"><b>Ver todo el catálogo</b><span>Filtra por tema, nivel y precio →</span></a></div></div>')
     topbar = ('<div class="topbar" data-topbar hidden><p>Primeros alumnos: video <b data-price="programa"></b> · web <b data-price="web"></b> · pack <b data-price="pack"></b> <a href="/academia/precios/">Ver programas →</a></p>'
               '<button type="button" aria-label="Cerrar aviso">×</button></div>')
@@ -78,12 +78,12 @@ def shell(path, title, desc, body, area='', robots=''):
 <nav class="nav-links" aria-label="Navegación principal">%(nav)s</nav>
 <div class="nav-actions"><button class="icon-btn" type="button" data-search aria-label="Buscar"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <a class="icon-btn" href="/academia/alumnos/#mi-lista" aria-label="Mi lista"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M7 4h10a1 1 0 011 1v15l-6-4-6 4V5a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><b class="count" data-list-count hidden>0</b></a>
-<a class="btn ghost small" href="/academia/alumnos/">Acceso alumnos</a><a class="btn small" href="/academia/masterclass/">Empieza gratis</a></div>
+<a class="btn ghost small" href="/cuenta/">Acceso alumnos</a><a class="btn small" href="/academia/masterclass/">Empieza gratis</a></div>
 <button class="menu-toggle" aria-expanded="false" aria-label="Abrir menú">☰</button></div>%(mega)s%(sub)s</header>
 <main id="main">%(body)s</main>
 <footer class="site-footer"><div class="container"><div class="footer-grid">
-<div><a class="brand" href="/"><img class="brand-logo" src="/assets/logo.png" width="40" height="40" alt="">Trax IA Class</a><p>Academia de IA en español y estudio creativo: videos y páginas web hechos con inteligencia artificial.</p></div>
-<div><strong>Academia</strong><a href="/academia/masterclass/">Masterclass gratuita</a><a href="/academia/minicurso/">Minicurso gratuito</a><a href="/academia/video-ia/">Programa de video con IA</a><a href="/academia/web-ia/">Curso de páginas web con IA</a><a href="/academia/precios/">Precios y pagos</a><a href="/academia/alumnos/">Acceso alumnos</a></div>
+<div><a class="brand" href="/"><img class="brand-logo" src="/assets/logo.png" width="40" height="40" alt="">Trax IA Class</a><p>Academia de IA en español y estudio creativo: videos y páginas web hechos con inteligencia artificial.<br><em>Aprende sin gastar de más: tú pones el tiempo, nosotros el camino.</em></p></div>
+<div><strong>Academia</strong><a href="/academia/masterclass/">Masterclass gratuita</a><a href="/academia/minicurso/">Minicurso gratuito</a><a href="/academia/video-ia/">Programa de video con IA</a><a href="/academia/web-ia/">Curso de páginas web con IA</a><a href="/academia/especializados/">Cursos especializados</a><a href="/academia/precios/">Precios y pagos</a><a href="/cuenta/">Mi cuenta</a></div>
 <div><strong>Servicios</strong><a href="/servicios/videos/">Videos con IA</a><a href="/servicios/web/">Páginas web</a><a href="/servicios/agentes/">Agentes y automatización</a><a href="/servicios/cotizar/">Pedir propuesta</a></div>
 <div><strong>Trax IA Class</strong><a href="/resultados/">Resultados</a><a href="/nosotros/">Nosotros</a><a href="/contacto/">Contacto</a><a data-yt-channel href="#">YouTube</a></div>
 <div><strong>Legal y ayuda</strong><a href="/legal/terminos/">Términos y condiciones</a><a href="/legal/privacidad/">Política de privacidad</a><a href="/legal/reclamos/">Reclamos y sugerencias</a></div>
@@ -222,9 +222,13 @@ def split(left, right, top=True, id_='', alt=False):
     return section('<div class="split%s">%s%s</div>' % (' top' if top else '', left, right), id_, alt)
 
 
-def checkout_btn(label='Reservar mi cupo', key='programa', msg='Hola, quiero reservar mi cupo en el Programa: Genera videos con IA', cls='btn gold block push', interes='programa'):
-    """Botón de compra: pago manual por WhatsApp hoy; enlace de pago automático si se configura en config.js."""
-    return ('<a class="%s" data-checkout="%s" data-buy="Comprar ahora" data-wa="%s" href="/contacto/?interes=%s">%s</a>' % (cls, key, escape(msg, quote=True), interes, label))
+KEYSLUG = {'programa': ('course', 'video-ia'), 'web': ('course', 'web-ia'), 'pack': ('pack', 'pack-video-web')}
+
+
+def checkout_btn(label='Reservar mi cupo', key='programa', msg='', cls='btn gold block push', interes='programa'):
+    """Botón de compra: lleva a la cuenta (login + pedido + comprobante). Si en config.js hay enlace de pago, ese tiene prioridad."""
+    t, slug = KEYSLUG[key]
+    return '<a class="%s" data-checkout="%s" data-buy="Comprar ahora" href="/cuenta/comprar/?t=%s&amp;s=%s">%s</a>' % (cls, key, t, slug, label)
 
 
 # --- Catálogo -------------------------------------------------------------------------------

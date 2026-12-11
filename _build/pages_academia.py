@@ -23,7 +23,7 @@ def pack_section(current=''):
            '<div class="price"><span class="amt" data-price="pack">S/ 135</span><span class="per">pago único · ahorras <b data-ahorro>S/ 33</b></span></div>'
            + ticks(['Programa: Genera videos con IA (8 módulos + 2 extras)', 'Curso: Crea páginas web con IA (8 módulos)', 'Plantillas, notebook y consultas por WhatsApp en ambos'])
            + checkout_btn('Quiero el pack', 'pack', 'Hola, quiero el Pack: video + páginas web', interes='pack')
-           + '<p class="small muted" data-manual>Te enviamos los datos de pago por WhatsApp y el acceso al confirmar.</p>'
+           + '<p class="small muted" data-manual>Creas tu cuenta, pagas con Yape o Plin y subes tu comprobante. El acceso se activa al confirmar.</p>'
            '<p class="small muted hide" data-auto>Pago seguro en la plataforma de pago. Recibes el acceso al confirmar.</p></div>')
     return split(head('Pack', 'Suma %s y paga menos.' % otro, 'Quien crea videos y páginas web con IA puede ofrecer más cosas a la vez. Con el pack pagas una sola vez y ahorras frente a comprarlos por separado.'),
                  box, id_='pack', alt=True)
@@ -181,7 +181,7 @@ def programa_video():
               + '<div data-cur-only="PEN"><p class="small muted" style="margin-bottom:8px">Paga con</p><div class="pay"><span>Yape</span><span>Plin</span><span>Transferencia</span></div></div>'
               '<div data-cur-only="USD" class="hide"><p class="small muted" style="margin-bottom:8px">Paga con</p><div class="pay"><span>PayPal</span><span>Pago internacional</span></div></div>'
               + checkout_btn() +
-              '<p class="small muted" data-manual>Te enviamos los datos de pago por WhatsApp y el acceso al confirmar.</p>'
+              '<p class="small muted" data-manual>Creas tu cuenta, pagas con Yape o Plin y subes tu comprobante. El acceso se activa al confirmar.</p>'
               '<p class="small muted hide" data-auto>Pago seguro en la plataforma de pago. Recibes el acceso al confirmar.</p></div>')
 
     hero = ('<section class="page-hero gold"><div class="container hero2"><div>' + ac_crumbs(('', 'Programa de video con IA')) + '<span class="badge paid">Programa estrella</span>'
@@ -264,7 +264,7 @@ def curso_web():
               + '<div data-cur-only="PEN"><p class="small muted" style="margin-bottom:8px">Paga con</p><div class="pay"><span>Yape</span><span>Plin</span><span>Transferencia</span></div></div>'
               '<div data-cur-only="USD" class="hide"><p class="small muted" style="margin-bottom:8px">Paga con</p><div class="pay"><span>PayPal</span><span>Pago internacional</span></div></div>'
               + checkout_btn('Reservar mi cupo', 'web', 'Hola, quiero reservar mi cupo en el Curso: Crea páginas web con IA', interes='web-curso') +
-              '<p class="small muted" data-manual>Te enviamos los datos de pago por WhatsApp y el acceso al confirmar.</p>'
+              '<p class="small muted" data-manual>Creas tu cuenta, pagas con Yape o Plin y subes tu comprobante. El acceso se activa al confirmar.</p>'
               '<p class="small muted hide" data-auto>Pago seguro en la plataforma de pago. Recibes el acceso al confirmar.</p></div>')
     obj = split(head('Qué lograrás', 'Terminar con una página tuya, publicada y funcionando.',
                      'No es teoría: cada módulo termina en algo que puedes ver y usar. Al final tienes una página real y sabes cómo repetir el proceso para otros.')
@@ -347,7 +347,7 @@ def alumnos():
              '<div class="step"><span class="n">03</span><h3>Recibe tu acceso</h3><p>Te enviamos el enlace privado a las clases por WhatsApp o correo.</p></div></div>')
     ayuda = ('<div class="grid-2" style="margin-top:28px"><div class="card"><h3>¿Aún no tienes acceso?</h3><p>Conoce los programas y reserva tu cupo.</p><a class="btn gold push" href="/academia/precios/" style="align-self:flex-start">Ver programas y precios</a></div>'
              '<div class="card"><h3>¿Ya eres alumno y necesitas ayuda?</h3><p>Escríbenos con tu nombre y te ayudamos a recuperar tu acceso.</p><a class="btn ghost push" data-wa="Hola, soy alumno y necesito ayuda con mi acceso" href="/contacto/" style="align-self:flex-start">Pedir ayuda por WhatsApp</a></div></div>'
-             '<div class="note" style="margin-top:24px"><strong>Aula virtual con inicio de sesión:</strong> estará disponible más adelante. Mientras tanto, el acceso se gestiona por enlace privado.</div>')
+             '<div class="note" style="margin-top:24px"><strong>Aula virtual con inicio de sesión:</strong> ya está disponible. <a class="link" href="/cuenta/">Entra o crea tu cuenta →</a></div>')
     body = (page_hero(ac_crumbs(('', 'Acceso alumnos')), 'Acceso alumnos', 'Entra a tus clases.', 'Cada curso tiene su propia forma de acceso. Aquí ves cuál es la tuya.')
             + section(head('Mi lista', 'Lo que guardaste.', 'Guarda clases con el marcador y encuéntralas aquí. Se guarda en este navegador.')
                       + '<div class="catalog" data-mylist></div><p class="muted" data-mylist-empty>Aún no guardaste nada. <a class="link" href="/academia/clases/">Explora el catálogo →</a></p>', 'mi-lista')

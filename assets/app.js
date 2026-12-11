@@ -18,20 +18,11 @@
 
   // Enlaces de contacto desde la configuración
   $$('[data-wa]').forEach(a => {
-  if (/reserv/i.test(a.textContent)) { a.href = (BASE || '/') + 'reservar/'; a.target = '_blank'; a.rel = 'noopener'; return; }
   a.href = wa(a.dataset.wa || `Hola, quiero información sobre ${T.brand}`); a.target = '_blank'; a.rel = 'noopener';});
   $$('[data-mail]').forEach(a => { a.href = `mailto:${T.email}`; if (!a.textContent.trim()) a.textContent = T.email; });
   $$('[data-email-text]').forEach(el => el.textContent = T.email);
   $$('[data-yt-channel]').forEach(a => { if (T.youtubeChannel) { a.href = T.youtubeChannel; a.target = '_blank'; a.rel = 'noopener'; } else a.remove(); });
   $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
-    // Todo botón "Reservar mi cupo" va directo a la landing, con el curso ya elegido
-  const cursoDe = h => /video/i.test(h) ? 'programa' : /web/i.test(h) ? 'web' : /precios/i.test(h) ? 'pack' : '';
-  $$('a').forEach(a => {
-    if (!/reservar mi cupo/i.test(a.textContent)) return;
-    const k = cursoDe(a.getAttribute('href') || '') || cursoDe(location.pathname);
-    a.href = (BASE || '/') + 'reservar/' + (k ? '?curso=' + k : '');
-    a.target = '_blank'; a.rel = 'noopener'; a.removeAttribute('data-wa');
-  });
 
   // Moneda y precios
   const SYM = { PEN: 'S/ ', USD: 'US$ ' };

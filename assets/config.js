@@ -19,8 +19,20 @@ window.TRAX = {
   // Guardado de contactos en Google Sheets (ver README, sección "Guardar contactos")
   leadsEndpoint: 'https://script.google.com/macros/s/AKfycbw85rgn1JoI24pCBYTg8Swo5gzuHf_PD3KVIVUMXcEciHlyI0aYew4Ri34QSwG7hJfZ/exec',// pega aquí la URL de tu Apps Script
 
+  // Cuentas y compras con Supabase (ver supabase/LEEME-SUPABASE.md). Vacío = la compra se hace por WhatsApp.
+  // La anon key es pública por diseño. NUNCA pongas aquí la service_role.
+  supabase: { url: 'https://pfrcvpvfjagszdwoaldi.supabase.co', anonKey: 'sb_publishable_lud0ueIBuFWqBB-idF06MA_HxJ3I0DN' },
+  plin: '',          // opcional: si es distinto de Yape
+
   // Pago internacional (opcional): enlace de PayPal.me u otro. Si lo dejas vacío, el enlace se envía por WhatsApp.
   paypalUrl: '',
+
+  // Pago con tarjeta vía Mercado Pago ("Tu link"): el alumno escribe el monto y paga con tarjeta (nacional o extranjera).
+  // No confirma el pago automáticamente: el alumno igual sube su comprobante y tú lo apruebas en /cuenta/admin/.
+  // Vacío = no se muestra esta opción.
+  mercadoPagoLink: 'https://link.mercadopago.com.pe/eliotcarrion',
+  // true cuando las Edge Functions de Mercado Pago estén desplegadas: el botón de tarjeta cobra el monto exacto y activa el curso solo.
+  mercadoPagoAuto: false,
 
   // Canal de YouTube (opcional, se mostrará en el pie de página)
   youtubeChannel: 'https://www.youtube.com/@TraxIAclass',
