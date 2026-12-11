@@ -33,7 +33,7 @@ window.TRAX = {
   // Vacío = no se muestra esta opción.
   mercadoPagoLink: 'https://link.mercadopago.com.pe/eliotcarrion',
   // true cuando las Edge Functions de Mercado Pago estén desplegadas: el botón de tarjeta cobra el monto exacto y activa el curso solo.
-  mercadoPagoAuto: false,
+  mercadoPagoAuto: true,
 
   // Asistente con IA (Gemini). Pon true DESPUÉS de desplegar la función "asistente" en Supabase. La clave de Gemini NUNCA va aquí.
   asistente: true,
@@ -82,7 +82,7 @@ window.TRAX = {
   videos: {
     masterclass: '',      // Masterclass gratuita (45–60 min)
     minicurso: '',        // Lista de reproducción PÚBLICA del minicurso (gratis)
-    hiperrealista: '',    // Resultados: historia hiperrealista
+    hiperrealista: 'https://youtu.be/ehZzAcrWewo',    // Resultados: historia hiperrealista
     storytelling: 'https://youtu.be/LA0decE5z1s',     // Resultados: storytelling
     anime: 'https://www.youtube.com/watch?v=KD8500yL7Go&t=248s',            // Resultados: anime 2D
     otro: 'https://www.youtube.com/watch?v=sSZS1EICj-I&t=15s'              // Resultados: otro estilo
