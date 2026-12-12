@@ -109,3 +109,6 @@ window.TRAX = {
     { titulo: 'Tienda virtual Zumo', tipo: 'Tienda comercial', img: 'assets/web-zumo.jpg', url: 'https://61239578-cell.github.io/Zumo/' }
   ]
 };
+
+// Extras: registro al tocar contenido gratis + cursos leídos desde Supabase (archivo assets/extras.js)
+(function () { var s = document.createElement('script'); s.src = (document.currentScript && document.currentScript.src || '').replace('config.js', 'extras.js'); s.defer = true; document.head.appendChild(s); })();
